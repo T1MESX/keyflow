@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Keyflow 指序 · 十指盲打、拼音辨析与中英文打字练习</title>
+<meta name="description" content="免费开源的盲打训练室。跟着双手动画练指法，辨析 12 组易混音，练习 450 个拼音词语，完成中英文限时录入。无需账号，练习数据仅保存在本机。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23f35925'/%3E%3Cpath fill='white' d='M11 8H17L11 32H5ZM20 8H26L22 23H16ZM29 8H35L32 19H26ZM15 26H23L31 21L28 32H14Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#272824;--muted:#6e706b;--sub:#878984;--orange:#f35925;--deep:#c53e10;--pale:#fff0e8;--bg:#f7f7f4;--edge:#e5e5df;--green:#187963;--red:#c62d42;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;background:none;padding:0;border-radius:9px;transition:color .15s,background .15s,box-shadow .15s}
+button:hover{color:var(--deep)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ff966a;outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+[hidden]{display:none!important}
+svg{display:block}.ico{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.top{height:72px;border-bottom:1px solid var(--edge);background:#fdfdfb}
+.topin{height:100%;margin:auto;width:min(1280px,92%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.logo{color:#22231f;letter-spacing:-1.2px;font-size:25px;font-weight:760;display:flex;align-items:center;gap:10px;font-family:"Segoe UI",Arial,sans-serif}
+.logo svg{width:37px;height:34px}
+nav,.tools,.row,.metrics,.group,.caps,.headerline{display:flex;align-items:center}
+nav{gap:36px;height:100%}nav button{height:100%;font-size:15px;font-weight:550;color:var(--muted);position:relative;border-radius:0;padding:0 4px}
+nav .ico{width:19px;height:19px}
+nav button.on{color:var(--ink);font-weight:650}
+nav button.on:after{content:"";position:absolute;bottom:-1px;left:3px;right:3px;height:3px;border-radius:3px;background:var(--orange)}
+nav button.on .ico{color:var(--orange)}
+.tools{justify-content:flex-end;gap:6px}.icon{width:36px;height:36px;color:#656660;border-radius:10px}.icon:hover,.soft:hover{background:#edece7;color:var(--ink)}
+.sep{display:inline-block;width:1px;height:19px;background:#dedfd9;margin:0 9px}
+#today{display:flex;align-items:center;gap:7px;font-size:14px;color:#666861;white-space:nowrap}#today .ico{color:var(--orange);width:17px}
+main{width:min(1056px,90%);margin:0 auto}
+.headerline{justify-content:space-between;margin:clamp(24px,4.2vh,54px) 0 20px;gap:16px}
+.lessonBtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.eyebrow{font-size:14px;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.eyebrow b{color:var(--deep);font-weight:600}
+.eyebrow i{width:3px;height:3px;border-radius:50%;background:#aaa9a3}
+.title{font-size:clamp(24px,2.2vw,30px);letter-spacing:.02em;font-weight:700;line-height:1.28;display:flex;align-items:center;gap:10px}
+.title .ico{color:#70726c;width:21px;height:21px}
+.metrics{gap:0;font-variant-numeric:tabular-nums}
+.metric{position:relative;padding:0 clamp(20px,2.6vw,40px)}
+.metric:last-child{padding-right:0}.metric+.metric:before{content:"";position:absolute;height:35px;top:calc(50% - 17px);left:0;width:1px;background:#dedfd9}
+.metric label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-bottom:3px}
+.metric .ico{width:17px;height:17px}
+.metric strong{font:600 29px/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-.6px;display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+.metric small{font-size:14px;font-weight:500;color:#777973;margin-left:5px}
+.panel{background:#fff;border:1px solid var(--edge);border-radius:20px;box-shadow:0 4px 8px #423f321f,0 1px 2px #25271805;box-shadow:0 6px 18px #38332505,0 2px 3px #38332506;overflow:hidden;position:relative}
+#prompt{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:.33em;min-height:clamp(151px,18.3vh,203px);font-family:var(--mono);font-size:clamp(28px,2.7vw,38px);padding:.59em 0 .64em;outline:0;user-select:none;cursor:text;color:#969792}
+.tline{display:flex;justify-content:center;align-items:flex-end;gap:0;white-space:pre;line-height:1.34}
+.glyph{position:relative;text-align:center;display:inline-block;min-width:.74em;height:1.34em;font-weight:500;letter-spacing:.01em}
+.glyph.space{width:1.09em}
+.glyph.done{color:#242521}
+.glyph.pastErr{color:var(--red);box-shadow:inset 0 -2px #e69294}
+.glyph.live{background:#fff0e6;border-radius:6px;color:#e74e19}
+.glyph.live:after{content:"";position:absolute;height:3px;bottom:0;left:.05em;right:.05em;border-radius:3px;background:var(--orange)}
+.glyph.live.bad{background:#ffe1e3;color:var(--red)}
+.glyph.live.bad:after{background:var(--red)}
+.glyph.space.live:before{content:"␣";font-size:.72em;position:absolute;left:0;right:0;bottom:.17em;font-family:Arial}
+.syll{display:inline-flex;align-items:center;flex-direction:column}
+.syll b{font:500 .49em/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#64645f}
+.syll.act b{font-weight:650;color:var(--deep)}
+.syll .mask{color:#cfcec9}.syll .mask.live{color:#f28c61}
+.hud{border-top:1px solid #eeeee9;margin:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.guide{display:flex;align-items:center;font-size:14px;min-width:0}
+#finger{display:flex;white-space:nowrap;align-items:center;gap:9px;font-weight:600}
+#finger:not(:empty){margin-right:15px;padding-right:15px;position:relative}
+#finger:not(:empty):after{content:"";position:absolute;right:0;width:1px;height:15px;background:var(--edge)}
+.keytag{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:27px;padding:0 7px;background:var(--pale);border:1px solid #ffd3bf;border-bottom-width:2px;color:#d74612;border-radius:6px;font:bold 15px/1 var(--mono)}
+#hint{color:var(--muted);line-height:1.45}#hint.warn{color:var(--red)}
+.group{gap:4px;flex-shrink:0}.group .ico{width:18px;height:18px}
+#count{font-size:14px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#count b{color:var(--ink);font-weight:600}
+.track{height:5px;border-radius:5px;background:#ebebe6;width:86px;overflow:hidden;margin:0 7px 0 3px}
+.track span{display:block;background:var(--orange);height:100%;width:0%;transition:width .1s}
+.studio{position:relative;margin:clamp(21px,3.6vh,42px) auto 0;display:flex;justify-content:center;align-items:flex-start}
+#svgboard{width:min(96%,1040px,112vh);overflow:visible;touch-action:manipulation;user-select:none}
+#svgboard text{font-family:"Segoe UI",Arial,sans-serif;text-anchor:middle;user-select:none}
+#svgboard .key{cursor:pointer}
+#svgboard .cap{transition:transform 72ms}
+#svgboard .down .cap{transform:translateY(4px)}
+.key .face{fill:url(#ivory);stroke:#e1e0db;stroke-width:1}
+.key .side{fill:#d4d3cd;stroke:#c0bfb8;stroke-width:.9}
+.key .legend{fill:#40413d;font-size:19px;font-weight:530}
+.key.mod .face{fill:url(#stone);stroke:#cecec8}
+.key.mod .side{fill:#bcbdb8;stroke:#b3b4ad}
+.key.mod .legend{font-size:14px;font-weight:530}
+.key.home .bar{fill:#9f9d92}
+.key.lit .face,.key.down .face{fill:url(#apricot);stroke:#e95823}
+.key.lit .side,.key.down .side{fill:#de4a15;stroke:#cb4f21}
+.key.lit .legend,.key.down .legend{fill:white;font-weight:bold}
+.key.lit .bar,.key.down .bar{fill:#ffb793}
+.key.wrong .face{fill:#d74050;stroke:#c13043}.key.wrong .legend{fill:white}
+.key.shifted .face{fill:#ffd9c7;stroke:#ff9565}
+.silent .legend{visibility:hidden}
+#hands{pointer-events:none}
+#options{display:flex;align-items:center;justify-content:center;gap:25px;margin:6px auto 20px;color:#676962}
+.option{font-size:14px;gap:8px;white-space:nowrap;padding:6px 0}
+.option .ico{width:17px;height:17px}
+.switch{position:relative;display:inline-block;background:#c6c7c1;width:30px;height:18px;border-radius:18px;margin-left:3px;flex-shrink:0;transition:.2s}
+.switch:before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:white;box-shadow:0 1px 3px #0002;border-radius:100%;transition:.2s}
+[aria-checked=true] .switch{background:var(--orange)}
+[aria-checked=true] .switch:before{transform:translateX(12px)}
+#options .sep{margin:0;height:15px}
+#chinese{padding:20px 28px 14px}
+#reference{font-size:22px;line-height:1.8;max-height:3.6em;overflow:hidden;color:#84857f;letter-spacing:.08em;overflow-wrap:anywhere;white-space:pre-wrap}
+#reference .done{color:#1d745f}#reference .bad{color:var(--red);background:#ffe7df}
+#reference .live{border-bottom:2px solid var(--orange);color:var(--ink)}
+#cnInput{display:block;width:100%;padding:10px 14px;font-size:18px;line-height:1.6;border:1px solid var(--edge);border-radius:10px;margin-top:14px;resize:vertical;box-sizing:border-box;background:#fafaf8}
+#cnInput:focus{outline:none;border-color:#f9966f}
+#cnInput::placeholder{font-size:15px;color:#797a73}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#242520;color:white;padding:12px 22px;border-radius:12px;font-size:14px;z-index:100;max-width:92vw;pointer-events:none;width:max-content}
+dialog{width:min(92%,560px);border:1px solid #e4e3df;color:var(--ink);border-radius:22px;box-shadow:0 22px 80px #1c211f28;padding:28px 30px;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#28271f45;backdrop-filter:blur(5px)}
+dialog.wide{width:min(94%,840px)}
+.close{position:absolute;right:20px;top:18px}
+h1,h2,h3,h4,p{margin:0}h2{font-size:23px;letter-spacing:.02em;line-height:1.4;padding-right:32px}
+h3{font-size:17px;margin:20px 0 10px}p{font-size:15px;margin:9px 0;color:#62645e;line-height:1.75}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.primary,.secondary{font-size:15px;padding:10px 17px;font-weight:550;border-radius:11px;min-height:42px}
+.primary{background:var(--orange);color:white}.primary:hover{color:white;background:#dc4717}
+.secondary{border:1px solid var(--edge);background:#fff;color:#474943}.secondary:hover{background:#f8f8f5}
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eeeee9;font-size:15px}
+.field input,.field select{background:#f7f7f4;border:1px solid #e4e4df;border-radius:8px;padding:7px 10px;max-width:185px;font-size:14px}
+.field input{width:84px}
+.field select{padding-right:32px;appearance:none;background:#f7f7f4 url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center}
+a{color:var(--deep);text-underline-offset:2px}
+.library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;margin-top:6px}
+.lesson{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;padding:10px 12px;text-align:left;margin:3px 0;font-size:15px;border-radius:11px}
+.lesson span{display:block}.lesson small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px}
+.lesson .ico{width:18px;height:18px;color:var(--green)}.lesson.active{background:var(--pale);color:var(--deep);font-weight:600}.lesson.active .ico{color:var(--orange)}.lesson:hover{background:#f5f4ef}
+.libtitle{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge);padding:0 0 9px 4px;margin:12px 0 4px}.libtitle .ico{color:var(--orange)}
+.box,.result{background:#f7f7f3;border-radius:14px;padding:15px 18px;margin-top:15px}
+.box p{margin:3px 0}.result{display:flex;gap:12px;justify-content:space-around}.result>div{display:flex;flex-direction:column;gap:2px;align-items:center}
+.result b{font:600 24px/1.3 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}.result small{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips span{background:#f6f6f3;border-radius:8px;font-size:14px;padding:6px 10px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 6px;border-bottom:1px solid #eeeee8}th{font-weight:500;color:var(--muted)}
+.scroll{overflow:auto;max-height:275px}
+@media(min-height:960px){.studio{margin-top:45px}.headerline{margin:52px 0 25px}#options{margin-top:15px}}
+@media(max-height:850px) and (min-width:761px){.top{height:62px}.headerline{margin:22px 0 16px}.title{font-size:26px}.hud{min-height:53px}#prompt{font-size:min(2.7vw,4vh);min-height:132px}.studio{margin-top:24px}#svgboard{width:min(96%,111vh)}#options{margin-top:0}}
+@media(max-height:700px) and (min-width:761px){.top{height:54px}.headerline{margin:12px 0}.hud{min-height:47px}.studio{margin-top:16px}#prompt{min-height:105px;font-size:min(2.7vw,4vh)}#svgboard{width:min(96%,105vh)}.title{font-size:22px}.lessonBtn{gap:2px}}
+@media(max-width:960px){nav{gap:18px}#today,.tools .sep,.track{display:none}main{width:94%}#svgboard{width:100%}.hud{margin:0 16px}.metric{padding:0 17px}.metric strong{font-size:24px}}
+@media(max-width:760px){.top{height:auto}.topin{display:flex;flex-wrap:wrap;justify-content:space-between;padding-top:9px}.logo{font-size:21px;gap:7px}.logo svg{width:30px;height:26px}nav{order:3;width:100%;justify-content:space-around;height:46px;gap:4px}nav button{font-size:14px}#today{display:flex}.headerline{margin:22px 0 15px;gap:5px}.title{font-size:20px;gap:3px}.eyebrow{font-size:12px;gap:5px}.metric{padding:0 10px}.metric strong{font-size:20px}.metric small{font-size:12px;margin-left:2px}.metric label{font-size:12px}.metric .ico,.metric+.metric:before{display:none}#prompt{font-size:3.65vw;min-height:115px;gap:.55em}.panel{border-radius:15px}.hud{margin:0 12px;flex-wrap:wrap;gap:1px;padding:8px 0}.group{justify-content:flex-end;width:100%}.track{display:block;flex:1}.guide{font-size:13px;min-height:37px}.group .icon{width:32px;height:32px}.studio{margin-top:25px}#options{gap:16px;flex-wrap:wrap}.option{font-size:13px;gap:3px}.option .ico{display:none}#options .sep{display:none}.library{grid-template-columns:1fr}dialog{padding:22px 18px}#reference{font-size:18px}#chinese{padding:12px}.result{padding:13px 8px;gap:6px}.result b{font-size:20px}.result small{font-size:12px}}
+@media(max-width:530px){.metric{padding:0 6px}.metric strong{font-size:17px}.metric small{font-size:11px}.headerline{align-items:center}.title{font-size:18px}.lessonBtn{max-width:44%}.title .ico{width:16px}.metric label{font-size:12px}.metric:last-child{padding-right:0}#prompt{font-size:4.9vw;min-height:133px}.glyph{min-width:.7em}#options{gap:10px}.group .sep{margin:0 4px}.eyebrow{font-size:12px}#today{font-size:13px}.switch{margin-left:1px}.syll b{font-size:.75em}.tline{line-height:1.45}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tline{position:relative}.glyph.tail{position:absolute;left:100%;bottom:0}.glyph.noshow{background:transparent;box-shadow:none;color:transparent}.glyph.noshow:after{display:none}
+#prompt.py{font-size:clamp(25px,2.25vw,32px);min-height:5.85em;padding:.48em 0}
+@media(min-width:761px) and (min-height:851px) and (max-height:959px){.headerline{margin:3.4vh 0 17px}#prompt{min-height:17vh}.studio{margin-top:3vh}#svgboard{width:min(96%,108vh)}#options{margin:0 auto 8px}}
+@media(max-width:760px){#prompt.py{font-size:4vw}}
+@media(max-width:530px){#prompt.py{font-size:5vw}}
+.syll .mask{background:#f7f7f4;border-radius:0}.syll .mask.live{background:#fff0e6}
+@media(min-width:980px){dialog:has(.library){width:min(94%,1040px);padding:22px 28px}.library{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 22px}.lesson{padding:7px 9px}.libtitle{margin-top:8px}.library .lesson small{line-height:1.45}}
+@media(max-height:810px) and (min-width:761px){#prompt.py{font-size:min(2.25vw,3.37vh);min-height:5.58em}.studio{margin-top:19px}#options{margin-bottom:8px}body:has(#prompt.py) #svgboard{width:min(96%,104vh)}}
+@media(max-height:749px) and (min-width:761px){.headerline{margin:15px 0 12px}#prompt{min-height:120px}#svgboard{width:min(96%,105vh)}.studio{margin-top:16px}}
+@media(max-width:760px){#prompt.py{font-size:3.75vw}}
+@media(max-width:530px){#prompt.py{font-size:4.75vw}}
+/* Pinyin trainer */
+#reveal{font-size:14px;padding:4px 9px;gap:4px;color:var(--deep);white-space:nowrap}
+#reveal .ico{width:16px}
+#prompt.py{min-height:161px;padding:13px 0}
+.pyline{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));align-items:center;justify-content:center;width:94%}
+.pyitem{min-width:0;display:grid;justify-items:center;align-items:center;position:relative;color:#70716c;grid-template-rows:28px 47px 38px}
+.pyitem+.pyitem:before{content:"";position:absolute;left:0;top:21%;height:60%;width:1px;background:#efefe9}
+.pyHan,.pyTone,.reading{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.pyTone{color:#6a6d67;font-size:17px;letter-spacing:.01em;white-space:nowrap}
+.pyHan{font-size:28px;font-weight:550;letter-spacing:.07em;line-height:1.3}
+.pyHan small{color:#83817c;font-size:15px;letter-spacing:.03em;font-weight:400}
+.pyitem.active .pyHan{color:#23251f;font-weight:700}
+.pyitem.active .pyHan small{color:#696a64}
+.pyLatin{font:500 clamp(19px,2vw,27px)/1.34 var(--mono);white-space:nowrap;display:inline-flex;position:relative;min-width:0}
+.pyLatin .glyph{min-width:.68em}
+.pyLatin .pySpace{position:absolute;left:100%;margin-left:.03em;width:.88em}
+.pyTone em,.reading em,.reviewWords em,.chips em{font-weight:600;color:var(--deep);font-style:normal}
+.pyitem:not(.active) .pyTone em{color:#8c6659}
+.pyitem.passed .pyHan{color:var(--green)}
+.pyitem.passed.hadError .pyHan{color:var(--red)}
+.conceal{display:block;width:8.2em;height:1.4em;border-bottom:2px solid #e9e9e3;color:var(--ink);text-align:center}
+.active .conceal{border-color:#ffbb9e}
+.conceal i{display:inline-block;vertical-align:middle;height:1em;width:2px;background:var(--orange)}
+.pyitem:has(.pyHan small) .conceal{width:4.7em}
+#body h2{letter-spacing:.01em}
+dialog:has(.lexGrid){width:min(96%,994px);padding:24px 29px 23px}
+.bankIntro{margin:4px 0 15px}
+.lexGrid{display:grid;grid-template-columns:249px minmax(0,1fr);border-block:1px solid var(--edge);gap:20px;min-height:0}
+.catalog{padding:16px 17px 14px 0;border-right:1px solid var(--edge);min-width:0}
+.setTitle{font-size:14px;font-weight:630;margin:11px 0 6px}
+.topicset{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.topicset button{font-family:"Segoe UI",Arial,sans-serif;position:relative;background:#fafaf8;border:1px solid #e7e7e2;padding:5px 3px;color:#41433f;font-weight:530;font-size:15px;line-height:1.47}
+.topicset button:hover{border-color:#ffaa84}
+.topicset [aria-pressed=true]{background:var(--pale);border-color:#ffaf8d;font-weight:620;color:#bc3c12}
+.topicset [aria-pressed=true]:after{content:"";background:var(--orange);width:5px;height:5px;border-radius:50%;position:absolute;top:6px;right:6px}
+.presets,.lexBar,.filters,.listSummary,.lexChoice,.lexGo,.lexChoice>div,.segment{display:flex;align-items:center}
+.presets,.lexBar,.lexChoice,.lexGo{justify-content:space-between}
+.presets{gap:6px}
+.textBtn,.filters button,.presets button{font-size:14px;font-weight:550;white-space:nowrap;color:#66685f}
+.textBtn:hover,.filters button:hover{color:var(--deep)}
+#usual{color:var(--deep);background:var(--pale);border-radius:8px;padding:6px 9px;font-weight:600}
+.tipText{font-size:13px;color:#787970;line-height:1.6;margin:14px 0 0;min-height:3.2em}
+.lexRight{display:flex;flex-direction:column;min-width:0;min-height:0;padding-top:15px}
+.lexBar{gap:10px}
+.filters{gap:17px;flex-wrap:wrap}
+.filters button{gap:4px;position:relative;padding:5px 1px;color:#696a67}
+.filters button[aria-pressed=true]{font-weight:650;color:var(--ink)}
+.filters button[aria-pressed=true]:after{position:absolute;bottom:-3px;content:"";left:0;right:0;height:2.5px;border-radius:3px;background:var(--orange)}
+.filters span{font-size:13px;color:#837e77}
+#wordSearch{width:clamp(146px,19vw,228px);min-width:0;border:1px solid #e4e4de;background:#fafaf8;font-size:14px;padding:8px 11px;border-radius:9px;height:37px}
+.listSummary{font-size:13px;gap:14px;color:#787b74;margin:12px 0 6px}
+.listSummary span{margin-right:auto}
+.listSummary button{font-size:13px}
+.lexRows{flex:1 1 0;height:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px 9px;padding:2px 9px 12px 2px;scrollbar-width:thin;scrollbar-color:#cfcfc9 transparent}
+.lexRows h4{grid-column:1/-1;margin:4px 0;color:#353730;background:#f5f5f1;padding:5px 10px;border-radius:7px;font:600 15px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;position:sticky;top:0;z-index:1}
+.lexRows h4 small{font-size:13px;font-weight:450;color:#767970;margin-left:12px}
+.lexWord{display:flex;align-items:center;justify-content:flex-start;gap:11px;font-size:16px;padding:10px 9px;line-height:1.5;text-align:left;white-space:nowrap;border:1px solid transparent}
+.lexWord:hover{background:#f7f7f2;color:var(--ink)}
+.lexWord[aria-pressed=true]{border-color:#ffd3c1;background:#fff3ec}
+.lexWord i{width:17px;height:17px;border-radius:5px;border:1px solid #d3d3cf;background:white;flex-shrink:0}
+.lexWord .ico{width:15px;height:15px;stroke-width:2.7;visibility:hidden;color:#fff}
+.lexWord[aria-pressed=true] i{background:var(--orange);border-color:var(--orange)}
+.lexWord[aria-pressed=true] .ico{visibility:visible}
+.lexWord small{font-size:12px;color:var(--red);margin-left:auto}
+.reading{font-size:15px;color:#73756f}
+.noWord{grid-column:1/-1;text-align:center;padding:65px 12px;color:var(--muted);font-size:15px}
+.lexChoice{padding:15px 0;gap:10px;flex-wrap:wrap}
+.lexChoice>div{gap:9px;font-size:14px;font-weight:550;color:#666862}
+.segment{background:#f4f4f1;border-radius:10px;padding:3px;gap:2px}
+.segment button{font-size:14px;font-weight:500;padding:5px 14px;border-radius:8px}
+.segment [aria-pressed=true]{background:white;box-shadow:0 1px 4px #38362523;font-weight:600;color:var(--ink)}
+.lexGo{padding-top:12px;border-top:1px solid var(--edge);gap:10px}
+.lexGo b{font-size:15px}.lexGo .note{margin:2px 0 0;font-size:14px}
+.lexGo button{white-space:nowrap;min-width:156px}
+.reviewWords{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;max-height:162px;overflow:auto}
+.reviewWords>div{background:#f8f8f5;padding:8px;border-radius:9px;font-size:15px}
+.reviewWords small{display:block;color:#71736b;font-size:13px}
+dialog:has(#samePy) .actions{gap:7px}dialog:has(#samePy) .actions button{padding:9px 11px;font-size:14px}
+@media(min-width:981px) and (max-height:860px){
+ dialog:has(.lexGrid){padding:17px 24px;max-height:96dvh}
+ .bankIntro{margin:2px 0 10px;font-size:14px}.setTitle{margin-top:8px}.tipText{margin-top:9px}
+ .topicset button{padding:4px 2px}.topicset{gap:4px}.catalog{padding:11px 15px 7px 0}.lexChoice{padding:10px 0}.lexGo{padding-top:9px}
+ #prompt.py{min-height:134px;padding:8px 0}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .topin{width:95%}nav{gap:20px}.lexGrid{grid-template-columns:206px minmax(0,1fr);gap:13px}.lexWord{gap:7px;font-size:15px;padding:9px 5px}.filters{gap:8px}.reading{font-size:14px}.lexRows{gap:4px}.segment button{padding:5px 9px}dialog:has(.lexGrid){padding:20px}.pyLatin{font-size:2.16vw}
+}
+@media(max-width:960px){#reveal .ico{display:none}.pyitem:has(.pyHan small) .pyHan{font-size:24px}.pyHan small{display:block;font-size:13px}}
+@media(max-width:760px){
+ nav{justify-content:space-between}nav button{padding:0 2px}nav button .ico{display:none}
+ dialog:has(.lexGrid){padding:16px 14px;max-height:95dvh}
+ .lexGrid{display:block}.bankIntro{font-size:13px;margin:6px 0 10px}.catalog{border:none;padding:10px 0 0}.setTitle{font-size:13px;margin:5px 0 2px}.topicset{display:flex;gap:5px;flex-wrap:wrap}.topicset button{padding:4px 10px;font-size:14px}
+ .tipText{min-height:0;font-size:13px;margin:6px 0 0}.lexRight{padding-top:5px}.lexBar{flex-wrap:wrap}.filters{gap:15px}
+ .lexRows{flex:0 0 223px;padding-right:2px;gap:3px 4px}.lexWord{padding:8px 5px;gap:5px;flex-wrap:wrap}.reading{font-size:13px}
+ .lexWord small{display:none}.listSummary{margin:7px 0}.lexChoice{gap:6px;padding:10px 0}
+ .segment button{padding:4px 11px}.lexGo{position:sticky;bottom:-16px;background:white;z-index:3;padding:12px 0 10px;box-shadow:0 -6px 9px #fff9}.lexGo .note{display:none}.lexGo b{font-size:13px}.lexGo button{min-width:122px;font-size:14px}
+ #prompt.py{min-height:130px;padding:8px 0}.pyitem{grid-template-rows:25px 46px 34px}.pyTone{font-size:15px}.pyLatin{font-size:clamp(15px,3.1vw,22px)}.pyHan{font-size:24px}#wordSearch{flex:1}
+}
+@media(max-width:515px){.pyLatin{font-size:20px}.pyitem:has(.pyHan small) .pyLatin{font-size:18px}.topicset button{font-size:13px}.lexWord .reading{width:100%;margin-left:22px}.lexWord{line-height:1.2}#wordSearch{min-width:140px}.lexBar{gap:8px}.listSummary{gap:8px}.listSummary span{font-size:12px}.listSummary button{font-size:12px}.reviewWords{grid-template-columns:1fr}}
+.foot{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#666861;padding:3px 0 16px}
+.foot button,.foot a{color:inherit;text-decoration:none;gap:5px}
+.foot .ico{width:16px;height:16px;color:#397d63}
+.foot a:hover,.foot button:hover{text-decoration:underline;color:var(--deep)}
+.foot .sep{margin:0;height:13px}
+@media(min-width:761px){#options{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="logo"><svg viewBox="0 0 40 34" aria-hidden="true"><g fill="#f45b26" transform="translate(8 3) skewX(-15)"><rect width="8" height="28" rx="2.7"/><rect x="11" width="8" height="17" rx="2.7"/><rect x="22" width="8" height="11" rx="2.7"/><path d="M11 22q0-2 2.5-2h6l9-6q2-1 2 1.6v10q0 2.4-2.4 2.4H13.5Q11 28 11 25.7Z"/></g></svg>Keyflow</div>
+<nav aria-label="主导航"><button id="train" class="on"><i data-i="keyboard"></i>训练台</button><button id="courses"><i data-i="layers"></i>课程库</button><button id="vocab"><i data-i="book"></i>拼音词库</button><button id="history"><i data-i="chart"></i>练习记录</button></nav>
+<div class="tools"><span id="today"><i data-i="flame"></i><span id="daily">今日 0 分钟</span></span><span class="sep"></span><button class="icon" id="sound" aria-label="击键音效"></button><button id="settings" class="icon" title="训练设置" aria-label="训练设置"><i data-i="gear"></i></button></div>
+</div></header>
+<main>
+<section class="headerline">
+<button class="lessonBtn" id="choose" aria-label="切换课程"><span class="eyebrow"><b id="category">十指基础</b><i></i><span id="which"></span></span><span class="title"><span id="name"></span><i data-i="chev"></i></span></button>
+<div class="metrics">
+<div class="metric"><label><i data-i="speed"></i>速度</label><strong id="rate">0</strong><small id="unit">WPM</small></div>
+<div class="metric"><label><i data-i="target"></i>准确率</label><strong id="accuracy">—</strong><small>%</small></div>
+<div class="metric"><label><i data-i="time"></i><span id="clockLabel">用时</span></label><strong id="clock">00:00</strong></div>
+</div>
+</section>
+<section class="panel">
+<div id="prompt" role="group" aria-label="练习内容" tabindex="0"></div>
+<div id="chinese" hidden><div id="reference"></div><textarea id="cnInput" rows="2" autocomplete="off" spellcheck="false" aria-label="中文录入区" placeholder="切换到中文输入法，在这里录入上方原文。首键开始计时。"></textarea></div>
+<div class="hud"><div class="guide"><span id="finger"></span><span id="hint" role="status"></span></div>
+<div class="group"><button class="soft" id="reveal" hidden title="查看当前题目的拼音（?）"><i data-i="bulb"></i>提示</button><div class="track"><span id="progress"></span></div><span id="count"></span><span class="sep"></span>
+<button class="icon" id="shuffle" title="换一组" aria-label="换一组"><i data-i="shuffle"></i></button><button class="icon" id="redo" title="重新开始" aria-label="重新开始"><i data-i="reset"></i></button><button class="icon" id="pause" title="暂停与休息 (Esc)" aria-label="暂停与休息"><i data-i="pause"></i></button></div></div>
+</section>
+<section class="studio" aria-label="指法示范">
+<svg id="svgboard" viewBox="0 0 1000 425" role="img" aria-label="标准 QWERTY 键盘与双手动画">
+<defs>
+<linearGradient id="ivory" x2=".07" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#faf9f6"/></linearGradient>
+<linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f0f0ec"/><stop offset="1" stop-color="#e6e6e1"/></linearGradient>
+<linearGradient id="apricot" x2=".24" y2="1"><stop stop-color="#ff8247"/><stop offset=".9" stop-color="#ff5b21"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#edede9"/><stop offset=".35" stop-color="#dfdfd9"/><stop offset="1" stop-color="#d8d8d1"/></linearGradient>
+<filter id="blur" x="-20%" width="140%" y="-100%" height="350%"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".815" stop-color="white"/><stop offset=".997" stop-color="black"/></linearGradient>
+<mask id="fadeWrist" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="425"><rect width="1000" height="425" fill="url(#fade)"/></mask>
+<linearGradient id="skin" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#ffcbab" stop-opacity=".52"/><stop offset=".53" stop-color="#ffd0b3" stop-opacity=".52"/><stop offset="1" stop-color="#ffdbc0" stop-opacity=".85"/></linearGradient>
+<linearGradient id="activeSkin" x1="0" y1="0" x2=".05" y2="1"><stop stop-color="#ff864f" stop-opacity=".87"/><stop offset=".6" stop-color="#ff9b62" stop-opacity=".57"/><stop offset="1" stop-color="#ffac79" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="keyboard"></g><g mask="url(#fadeWrist)" id="hands"></g>
+</svg></section>
+<div id="options">
+<button class="option" role="switch" id="showHands"><i data-i="hand"></i>双手演示<span class="switch"></span></button><span class="sep"></span>
+<button class="option" role="switch" id="showHint"><i data-i="bulb"></i>按键提示<span class="switch"></span></button><span class="sep"></span>
+<button class="option" id="help"><i data-i="help"></i>指法指南</button>
+</div>
+<footer class="foot"><button id="privacy"><i data-i="shield"></i>不收集练习数据 · 隐私说明</button><span class="sep"></span><a href="https://github.com/T1MESX/keyflow" rel="noreferrer" target="_blank">GitHub</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><button class="icon close" id="close" aria-label="关闭"><i data-i="x"></i></button><div id="body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script>
+"use strict";
+
+const offlineSource='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const paths={
+ shield:'M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5L12 2Zm-4 10 3 3 5-6',
+ keyboard:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.4h8',
+ layers:'m12 3 10 5-10 5L2 8 12 3ZM2 12l10 5 10-5M2 16l10 5 10-5',
+ chart:'M4 20V10M11 20V4M18 20v-7M3 20h2V10H3zm7 0h2V4h-2zm7 0h2v-7h-2z',
+ flame:'M11 2c.5 4.5-3.2 5-3 9-1.4-.6-2.1-1.6-2.3-2.6C.4 16.5 6.7 22 12 22c7 0 11.3-8.3 5.7-14.8 0 2.2-.5 3.2-1.6 3.8C16.8 7.5 14.6 4 11 2ZM12 21c-4.3 0-4.2-4.7-.1-8 0 2 2.8 2.8 2.8 5.3 0 1.3-1.1 2.7-2.7 2.7Z',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 6.5V12l3.6 2',
+ speed:'M3.3 18A10 10 0 1 1 21 18H3.3ZM12 14l5.5-5.5M5.5 12h1M8 8l.7.7M12 6v1m5.5 5h1',
+ target:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-4.5 0a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0ZM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
+ reset:'M3.3 11a8.8 8.8 0 1 1 2 7M3 5v6h6',
+ shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.7 4.3-3M14.5 8.3C15.4 7 16.8 6 18 6h3m-3-3 3 3-3 3',
+ gear:'M9.3 4.1 10 2h4l.8 2.2 2.6 1.5 2.3-.4 2 3.5-1.6 1.8v2.9l1.6 1.7-2 3.5-2.4-.4-2.6 1.5L14 22h-4l-.7-2.2-2.7-1.5-2.3.4-2-3.5 1.6-1.7v-3L2.3 8.8l2-3.5 2.3.4 2.7-1.6ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
+ sound:'M11 4 6 9H3v6h3l5 5ZM15 9q3 3 0 6M18 5.5q6.5 6.5 0 13',
+ mute:'M11 4 6 9H3v6h3l5 5ZM16 10l5 5m-5 0 5-5',
+ pause:'M7 5h2.4v14H7zM14.6 5H17v14h-2.4z',chev:'m6 9 6 6 6-6',x:'M6 6l12 12M6 18 18 6',
+ hand:'M6.8 13.5V5.7a1.6 1.6 0 0 1 3.2 0V11M10 5V3.6a1.6 1.6 0 0 1 3.2 0V11m0-6.4a1.6 1.6 0 0 1 3.2 0v7.1m0-5.5a1.6 1.6 0 0 1 3.2 0V15c0 4.7-3.5 7-7.5 7-3.8 0-5.1-1.8-6.9-4.6l-3.1-5.1c-.8-1.9 1.3-3.2 2.6-1.7l2.1 2.9Z',
+ bulb:'M8.5 17c0-3-3.5-4.2-3.5-8a7 7 0 0 1 14 0c0 3.8-3.5 5-3.5 8h-7ZM9 20h6m-5 2h4',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5.4 1.8c-1 1.2-2.4 1.2-2.4 3.2m0 3h.01',
+ check:'m4 12 5.5 5.5L20 7',play:'M6 4v16l13-8Z',book:'M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3ZM12 6v15'
+};
+const icon=n=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[n]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defaults={platform:'auto',sound:false,hands:true,hint:true,thumb:'both',rest:120,goal:70,hanGoal:90,acc:98,reduce:false};
+const keyName='keyflow.practice.v1';
+let persisted=true,db={log:[],settings:{},last:0};
+try{const saved=JSON.parse(localStorage.getItem(keyName));if(saved&&Array.isArray(saved.log)) db=saved}catch(e){persisted=false}
+const prefs={...defaults,...db.settings};
+let noticeTimer;
+function note(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3200)}
+function save(){
+ db.settings=prefs; db.log=db.log.slice(-600);
+ try{localStorage.setItem(keyName,JSON.stringify(db));persisted=true}catch(e){persisted=false}
+}
+const mac=()=>prefs.platform==='mac'||(prefs.platform==='auto'&&/Mac|iPad|iPhone/.test(navigator.platform));
+const layout=[
+ ['`','1','2','3','4','5','6','7','8','9','0','-','=', ['Backspace',2]],
+ [['Tab',1.5],...'qwertyuiop[]',['\\',1.5]],
+ [['Caps',1.75],..."asdfghjkl;'",['Enter',2.25]],
+ [['LShift',2.25],...'zxcvbnm,./',['RShift',2.75]],
+ [['LCtrl',1.25],['LWin',1.25],['LAlt',1.25],[' ',6.25],['RAlt',1.25],['RWin',1.25],['Fn',1.25],['RCtrl',1.25]]
+];
+const digitSets=['`1qaz','2wsx','3edc','45rtfgvb','','','67yuhjnm','8ik,','9ol.',"0-=p[]\\;'/"];
+const fingerNames=['左手小指','左手无名指','左手中指','左手食指','左手拇指','右手拇指','右手食指','右手中指','右手无名指','右手小指'];
+const home=['a','s','d','f',' ',' ','j','k','l',';'];
+const shifts="~!@#$%^&*()_+{}|:\"<>?",lowers="`1234567890-=[]\\;'"+',./';
+const shifted=c=>/[A-Z]/.test(c)||shifts.includes(c);
+const baseKey=c=>shifts.includes(c)?lowers[shifts.indexOf(c)]:c.toLowerCase();
+const keyFinger=(c,side=5)=>c===' '?side:c==='LShift'?0:c==='RShift'?9:digitSets.findIndex(s=>s.includes(c));
+const showKey=c=>c===' '?'空格':c==='LShift'||c==='RShift'?'Shift':c.toUpperCase();
+const positions={},keyEls={};
+const macBottom=[['Fn',1],['LCtrl',1],['LWin',1],['LAlt',1.25],[' ',5.5],['RAlt',1.25],['RWin',1],['Left',1],['Vertical',1],['Right',1]];
+let desired=[],pressed=new Set(),frame=0,handState=[],demoSide=5;
+function buildBoard(){
+ const aliases={Backspace:'Backspace',Caps:'Caps Lock',LShift:'Shift',RShift:'Shift',LCtrl:'Ctrl',RCtrl:'Ctrl',LAlt:'Alt',RAlt:'Alt',LWin:'Win',RWin:'Win',' ':''};
+ if(mac())Object.assign(aliases,{Backspace:'Delete',Enter:'Return',Left:'◀',Right:'▶',Vertical:'▲ ▼',LCtrl:'⌃',RCtrl:'Control',LAlt:'⌘',RAlt:'⌘',LWin:'Option',RWin:'Option'});
+ let out=`<rect x="16" y="24" width="968" height="294" rx="22" fill="#282612" opacity=".17" filter="url(#blur)"/>
+ <rect x="5" y="11" width="990" height="301" rx="20" fill="#bfbfb7" stroke="#b9bab3" stroke-width="1.5"/>
+ <rect x="5" y="4" width="990" height="303" rx="20" fill="url(#metal)" stroke="#cacac3" stroke-width="1.4"/>
+ <rect x="7" y="6" width="986" height="299" rx="19" fill="none" stroke="#fff" stroke-opacity=".74" stroke-width="2"/>`;
+ [...layout.slice(0,4),mac()?macBottom:layout[4]].forEach((row,i)=>{
+ let start=20;
+ row.forEach(ent=>{
+ let [k,span]=Array.isArray(ent)?ent:[ent,1],w=64*span-6,h=49,x=start+3,y=19+i*56;
+ const label=aliases[k]??(k.length>1?k:showKey(k)),isMod=k.length>1;
+ positions[k]={x:x+w/2,y:y+23};
+ out+=`<g class="key${isMod?' mod':''}${'fj'.includes(k)?' home':''}" data-key="${esc(k)}" transform="translate(${x} ${y})">
+ <rect x="-1" y="3" width="${w+2}" height="52" rx="9" fill="#4d4b3b" opacity=".08"/>
+ <rect class="side" width="${w}" height="${h+4}" rx="8"/>
+ <g class="cap"><rect class="face" width="${w}" height="${h}" rx="8"/>
+ <rect x="1.3" y="1.3" width="${w-2.6}" height="${h-2.6}" rx="7" stroke="#fff" stroke-opacity=".62" fill="none"/>
+ <text class="legend" x="${w/2}" y="${isMod?29:30}">${esc(label)}</text>
+ ${'fj'.includes(k)?`<rect class="bar" x="${w/2-7}" y="39" width="14" height="3" rx="1.5"/>`:''}
+ </g></g>`;
+ start+=64*span;
+ });
+ });
+ $('keyboard').innerHTML=out;
+ document.querySelectorAll('.key').forEach(el=>keyEls[el.dataset.key]=el);
+ handState=home.map((k,f)=>pose(f,k));
+}
+function pose(f,k){
+ const {x,y}=positions[k];
+ if(k===' ')return {x:f===4?420:502,y:284};
+ return {x:x+(k==='LShift'?28:k==='RShift'?-35:0),y:y+[18,9,5,12,0,0,12,5,9,18][f]};
+}
+
+
+// Work in a mirrored, hand-local coordinate system, from little finger to thumb.
+// Curved sides share the same web, so lifting a finger keeps the palm connected.
+function handDrawing(left){
+ const ids=left?[0,1,2,3,4]:[9,8,7,6,5],o=left?positions.a.x:positions[';'].x,sign=left?1:-1;
+ const tips=ids.map(f=>({x:(handState[f].x-o)*sign,y:handState[f].y}));
+ let shape='',details='',tint='';
+ const color='#d48356';
+ const active=i=>desired.some(d=>d.f===ids[i]);
+ const reach=tips.slice(0,4).reduce((sum,t,i)=>sum+t.x-i*64,0)*.29;
+ const high=Math.max(0,164-Math.min(...tips.map(t=>t.y)));
+ const drop=Math.max(0,Math.max(...tips.slice(0,4).map(t=>t.y))-170);
+ const dy=-high*.41+drop*.40;
+ const xs=[-22,32,86,140,194].map(x=>x+reach);
+ const ys=[287,278,270,274,288].map(y=>y+dy);
+ const xStart=xs[0],yStart=ys[0];
+ shape=`M${xStart} ${yStart}`;
+ for(let i=0;i<4;i++){
+ const {x,y}=tips[i],r=[16.2,18.3,19.2,19][i],a=xs[i],b=xs[i+1],p=ys[i],q=ys[i+1];
+ const u=x-r,v=x+r,angle=Math.atan2(x-(a+b)/2,(p+q)/2-y)*180/Math.PI;
+ const finger=`C${a+3} ${p-23} ${u-1} ${y+39} ${u} ${y+19}
+ C${u+.3} ${y+7} ${x-r*.58} ${y} ${x} ${y}
+ C${x+r*.63} ${y} ${v} ${y+7} ${v} ${y+20}
+ C${v} ${y+45} ${b-6} ${q-18} ${b} ${q}`;
+ shape+=finger;
+ if(active(i))tint+=`<path d="M${a} ${p}${finger} Q${(a+b)/2} ${q+20} ${a} ${p}" fill="url(#activeSkin)" stroke="none"/><path d="M${a} ${p}${finger}" fill="none" stroke="#f36f32" stroke-width="2.5"/>`;
+ const w=r*.64;
+ details+=`<g transform="translate(${x} ${y+16}) rotate(${angle*.56})">
+ <path d="M${-w} 3 Q${-w} -10 0 -10 Q${w} -10 ${w} 3 L${w-.7} 9 Q0 15 ${-w+.7} 9Z" fill="#fff5ea" fill-opacity="${active(i)?.51:.43}" stroke="${active(i)?'#e46a34':color}" stroke-opacity=".7" stroke-width="1.15"/>
+ <path d="M-6 23q5-2 12 0 M-5 26q4-1 8 0" stroke="#bf734a" stroke-width="1.2" stroke-opacity=".46" fill="none"/></g>`;
+ if(i<3)details+=`<path d="M${b} ${q}q2 6 0 13" stroke="#d7906b" stroke-width="1.5" stroke-opacity=".67" fill="none"/>`;
+ }
+ let tx=tips[4].x+Math.min(0,reach)*.94,ty=tips[4].y;
+ const end=xs[4],bottom=ys[4],root=130+reach*.6;
+ const thumb=`C${end+5} ${bottom+20} ${tx-34} ${ty-2} ${tx-7} ${ty-5}
+ C${tx+12} ${ty-7} ${tx+23} ${ty+5} ${tx+14} ${ty+20}
+ C${tx+5} ${ty+35} ${tx-16} ${ty+45} ${tx-32} ${ty+62}
+ C${tx-55} ${ty+87} ${root+10} 376 ${root} 412`;
+ shape+=thumb+`L${root-2} 440H${xStart+7}C${xStart+18} 392 ${xStart-12} ${350+dy} ${xStart} ${yStart}Z`;
+ if(active(4))tint+=`<path d="M${end} ${bottom}${thumb}" fill="url(#activeSkin)" stroke="#ed6d32" stroke-width="2.2"/>`;
+ details+=`<g transform="translate(${tx-3} ${ty+11}) rotate(56)"><path d="M-11 4Q-10-12 0-12Q12-12 12 5L11 11Q0 15-10 11Z" stroke="#cd8559" stroke-width="1.2" stroke-opacity=".65" fill="#fff5eb" fill-opacity=".6"/><path d="M-6 24q5-2 12 0m-10 3q4-1 9 0" fill="none" stroke="#c07848" stroke-opacity=".55"/></g>
+ <path d="M${end} ${bottom}q-6 -3 -9 -13" fill="none" stroke="#cd8559" stroke-width="1.3" stroke-opacity=".55"/>`;
+ return `<g transform="translate(${o} 0) scale(${sign} 1)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="${shape}" fill="url(#skin)" stroke="#d98e5f" stroke-width="1.8" stroke-opacity=".93"/>${tint}${details}</g>`;
+}
+function animateHands(snap=false){
+ cancelAnimationFrame(frame);
+ $('hands').style.display=prefs.hands?'':'none';
+ if(!prefs.hands)return;
+ const from=handState,to=home.map((k,f)=>{
+ const d=desired.find(t=>t.f===f);
+ const p=pose(f,d?.k||k);
+ if(d&&pressed.has(d.k))p.y+=6;
+ // Move neighboring fingers slightly with the active one, keeping a relaxed spread.
+ if(!d&&f!==4&&f!==5){
+ const other=desired.find(t=>(f<4)===(t.f<4)&&t.f!==4&&t.f!==5);
+ if(other){
+ const dest=pose(other.f,other.k),start=pose(other.f,home[other.f]);
+ p.x+=(dest.x-start.x)*.42;p.y+=Math.min(0,dest.y-start.y)*.2;
+ }}
+ return p;
+ });
+ const start=performance.now(),duration=snap||prefs.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches?0:106;
+ function draw(t){
+ let a=duration?1-Math.pow(1-Math.min(1,(t-start)/duration),3):1;
+ handState=to.map((p,i)=>({x:from[i].x+(p.x-from[i].x)*a,y:from[i].y+(p.y-from[i].y)*a}));
+ $('hands').innerHTML=handDrawing(true)+handDrawing(false);
+ if(a<1)frame=requestAnimationFrame(draw);
+ }
+ draw(start);
+}
+function target(ch,snap=false){
+ desired=[];
+ document.querySelectorAll('.key.lit,.key.shifted').forEach(e=>e.classList.remove('lit','shifted'));
+ if(ch){
+ const k=baseKey(ch),f=keyFinger(k,demoSide);
+ if(f>=0){
+ if(prefs.hint)keyEls[k].classList.add('lit');
+ desired.push({k,f});
+ if(shifted(ch)){
+ const shift=f<5?'RShift':'LShift';
+ desired.push({k:shift,f:f<5?9:0});
+ if(prefs.hint)keyEls[shift].classList.add('shifted');
+ }
+ }}
+ animateHands(snap);
+}
+const timers=new Map();
+function depress(k,bad=false){
+ const el=keyEls[k];if(!el)return;
+ clearTimeout(timers.get(k));pressed.add(k);
+ el.classList.add('down');el.classList.toggle('wrong',bad);
+ if(desired.some(t=>t.k===k))animateHands();
+ timers.set(k,setTimeout(()=>release(k),bad?260:115));
+}
+function release(k){
+ if(!pressed.delete(k))return;
+ keyEls[k].classList.remove('down','wrong');
+ if(desired.some(t=>t.k===k))animateHands();
+}
+let audio;
+function clickSound(bad){
+ if(!prefs.sound)return;
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume();
+ const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
+ osc.type=bad?'triangle':'sine';osc.frequency.value=bad?180:790;
+ osc.frequency.exponentialRampToValueAtTime(bad?100:320,t+.035);
+ gain.gain.setValueAtTime(.04,t);gain.gain.exponentialRampToValueAtTime(.0001,t+(bad?.115:.045));
+ osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.12);
+ }catch(e){}
+}
+
+
+const families=['十指基础','右手协调','拼音辨析','英文直打','办公实战','错键复习'];
+const lessons=[
+ [0,'基准键归位','ASDF · JKL; 与双拇指空格','用 F、J 上的小凸点定位，轻敲后自然回位。','fjfj jfjf fddf jkkj slls a;;a asdf jkl; fdsa ;lkj fjdk sla;'],
+ [0,'上下排移动','QWERTY 与 ZXCVB 分指','手指轻移到上排或下排，再回到原来的位置。','frfv ju jm ki k, de dc sw sx lo l. aq az ;p ;/ ft fb jy jn fg jh'],
+ [0,'全键盘交替','26 个字母与两侧小指','看屏幕，摸 F 和 J 定位，让每根手指负责自己的区域。','qa za ws sx ed dc rf fv tg gb yh hn uj jm ik k, ol l. p; ;/'],
+ [0,'数字与符号','日期、金额、大小写与标点','用另一只手的小指按 Shift，数字行可以整手稍向前移。','A1 S2 D3 F4 G5 H6 J7 K8 L9 P0 08:30 $42.50 25% 2027-01-06'],
+ [1,'食指与中指回位','J K 轻触与交替 · 短组','右手食指找 J，中指找 K。不要撑开手指，酸痛就停。','jk kj fj dk jk fd kj df jk fj kd jf'],
+ [1,'I、N 连击','中指 I 与食指 N 的衔接','打完 I 先放松中指，再用食指打 N。手掌可以一起移动。','ki jn ik nj in ni fi an in kin ink jin'],
+ [1,'右手跨排','U J M 与 I K , 的小幅移动','不必把中指固定在 K 上。让手掌跟着移动，不适就暂停。','ju ki jm k, uk mi ik um ji ki min ink'],
+ [2,'in / ing','心与星、金与京 · 拼音对照','I 用右中指，N 用右食指，后鼻音再用左食指敲 G。','in'],
+ [2,'en / eng','真与争、深与生 · 拼音对照','E 用左中指，N 用右食指。读清韵尾，再决定是否加 G。','en'],
+ [2,'看字打拼音','随机混合 · 隐藏拼音答案','按汉字输入无声调全拼，空格分隔。答错时会显示本题答案。','mixed'],
+ [2,'双音节词语','前后鼻音在真实词语中的切换','按词连打，词间加空格。末尾也要敲空格确认韵尾。','words'],
+ [3,'高频字母组合','th、tion、ough 等英语组合','把常见组合当作一个动作，先求准，再连起来打。','th he in er an re on at en nd st ou ing ion tion ment ight ough ch sh'],
+ [3,'常用英文单词','练习英文拼写与手指顺序','看完整个单词再动手，留意 ei、ie 和双写的字母。','their there receive believe address meeting office summary schedule business request confirm'],
+ [3,'英文办公短句','邮件、日程与会议沟通','按原文输入大小写与标点，用另一只手的小指按 Shift。','Please check the meeting time. Send the revised notes to the team.'],
+ [3,'技术英语','接口、部署与代码评审常用语','先看清词根，注意英文拼写和标点。','Review the pull request. Check the cache and update the service.'],
+ [4,'英文限时录入','60 秒 · 邮件和会议纪要','按首个字符开始，大小写、标点和空格都计入。','english'],
+ [4,'中文限时录入','60 秒 · 使用真实中文输入法','使用中文输入法，照原文输入，包含标点。','chinese'],
+ [5,'高频错键回练','根据最近的错误生成练习','先分别练习易混键，再放回原来的字母组合中。',''],
+ [2,'自选模糊音','12 组辨音 · 450 词 · 错词本','按词连打无声调拼音，按空格确认。','select']
+].map(([cat,name,desc,tip,sample],id)=>({id,cat,name,desc,tip,sample,timed:id===15||id===16,py:cat===2,cn:id===16}));
+// Each pair has a context and the lexical tone for each character. The first
+// syllable is the contrast being studied. Keep word boundaries for scoring.
+const sources=[
+ ['in','ing','前后鼻音','先打 i、n。心 xīn 到 n 就结束，星 xīng 还要接 g。',`
+心情xīn.qíng 星空xīng.kōng
+金额jīn.é 经理jīng.lǐ
+新闻xīn.wén 兴趣xìng.qù
+林间lín.jiān 灵感líng.gǎn
+亲自qīn.zì 清单qīng.dān
+信息xìn.xī 性格xìng.gé
+音乐yīn.yuè 应用yìng.yòng
+品质pǐn.zhì 评论píng.lùn
+银行yín.háng 影响yǐng.xiǎng
+进度jìn.dù 静音jìng.yīn
+禁止jìn.zhǐ 竞争jìng.zhēng
+民众mín.zhòng 明天míng.tiān
+宾客bīn.kè 冰箱bīng.xiāng
+尽快jǐn.kuài 景色jǐng.sè
+勤奋qín.fèn 情况qíng.kuàng
+邻居lín.jū 零件líng.jiàn
+津贴jīn.tiē 精确jīng.què
+因果yīn.guǒ 英文yīng.wén
+频道pín.dào 平台píng.tái
+寝室qǐn.shì 请假qǐng.jià
+印象yìn.xiàng 硬件yìng.jiàn
+敏感mǐn.gǎn 名单míng.dān
+今天jīn.tiān 京剧jīng.jù
+紧急jǐn.jí 井口jǐng.kǒu
+欣赏xīn.shǎng 行动xíng.dòng
+薪资xīn.zī 形象xíng.xiàng
+您好nín.hǎo 宁静níng.jìng
+拼音pīn.yīn 苹果píng.guǒ
+临时lín.shí 领导lǐng.dǎo
+仅限jǐn.xiàn 警告jǐng.gào
+引导yǐn.dǎo 营业yíng.yè
+饮料yǐn.liào 迎接yíng.jiē
+辛苦xīn.kǔ 醒来xǐng.lái
+金融jīn.róng 经过jīng.guò
+近况jìn.kuàng 敬请jìng.qǐng
+琴声qín.shēng 轻松qīng.sōng
+银幕yín.mù 盈利yíng.lì
+`],
+ ['en','eng','前后鼻音','真 zhēn 以 n 收尾，争 zhēng 多一个 g。两个音都以 zh 开头。',`
+真正zhēn.zhèng 争取zhēng.qǔ
+深入shēn.rù 生活shēng.huó
+分析fēn.xī 风险fēng.xiǎn
+陈述chén.shù 成本chéng.běn
+门口mén.kǒu 梦想mèng.xiǎng
+神情shén.qíng 声音shēng.yīn
+人员rén.yuán 仍然réng.rán
+根据gēn.jù 更新gēng.xīn
+针对zhēn.duì 征求zhēng.qiú
+身份shēn.fèn 升级shēng.jí
+粉色fěn.sè 峰会fēng.huì
+盆景pén.jǐng 朋友péng.you
+奔跑bēn.pǎo 崩溃bēng.kuì
+晨会chén.huì 城市chéng.shì
+嫩叶nèn.yè 能力néng.lì
+跟进gēn.jìn 耕地gēng.dì
+枕头zhěn.tou 整理zhěng.lǐ
+审核shěn.hé 盛会shèng.huì
+珍惜zhēn.xī 正式zhèng.shì
+森林sēn.lín 僧人sēng.rén
+很多hěn.duō 横向héng.xiàng
+本次běn.cì 泵站bèng.zhàn
+问题wèn.tí 瓮城wèng.chéng
+肯定kěn.dìng 坑道kēng.dào
+申请shēn.qǐng 省份shěng.fèn
+诊断zhěn.duàn 证明zhèng.míng
+阵容zhèn.róng 政策zhèng.cè
+沉淀chén.diàn 程序chéng.xù
+份额fèn.é 封面fēng.miàn
+震动zhèn.dòng 蒸汽zhēng.qì
+认真rèn.zhēn 扔掉rēng.diào
+奋进fèn.jìn 缝纫féng.rèn
+稳定wěn.dìng 翁婿wēng.xù
+伸展shēn.zhǎn 胜利shèng.lì
+`],
+ ['an','ang','前后鼻音','办 bàn 不带 g，帮 bāng 以 ng 结尾。',`
+办公bàn.gōng 帮助bāng.zhù
+安装ān.zhuāng 昂贵áng.guì
+单位dān.wèi 当然dāng.rán
+返回fǎn.huí 方案fāng.àn
+感受gǎn.shòu 岗位gǎng.wèi
+含义hán.yì 杭州háng.zhōu
+蓝色lán.sè 浪费làng.fèi
+满意mǎn.yì 忙碌máng.lù
+南方nán.fāng 囊括náng.kuò
+谈话tán.huà 糖果táng.guǒ
+完成wán.chéng 网站wǎng.zhàn
+展览zhǎn.lǎn 账户zhàng.hù
+产品chǎn.pǐn 场景chǎng.jǐng
+善意shàn.yì 上海shàng.hǎi
+担任dān.rèn 档案dàng.àn
+看见kàn.jiàn 抗压kàng.yā
+参与cān.yù 仓库cāng.kù
+三月sān.yuè 嗓音sǎng.yīn
+班级bān.jí 榜单bǎng.dān
+暂时zàn.shí 脏污zāng.wū
+`],
+ ['ian','iang','前后鼻音','保留中间的 i。建 jiàn 收 n，奖 jiǎng 收 ng。',`
+建议jiàn.yì 奖励jiǎng.lì
+检查jiǎn.chá 讲话jiǎng.huà
+见面jiàn.miàn 将来jiāng.lái
+简单jiǎn.dān 降低jiàng.dī
+前台qián.tái 强调qiáng.diào
+签名qiān.míng 抢先qiǎng.xiān
+联系lián.xì 两次liǎng.cì
+练习liàn.xí 亮度liàng.dù
+现在xiàn.zài 项目xiàng.mù
+先后xiān.hòu 相关xiāng.guān
+限制xiàn.zhì 详细xiáng.xì
+线路xiàn.lù 想法xiǎng.fǎ
+剪辑jiǎn.jí 江南jiāng.nán
+连续lián.xù 良好liáng.hǎo
+年轻nián.qīng 酿造niàng.zào
+显示xiǎn.shì 向导xiàng.dǎo
+`],
+ ['uan','uang','前后鼻音','先确认声母，再看 uan 后面要不要加 g。如关 guān 和光 guāng。',`
+关注guān.zhù 光线guāng.xiàn
+管理guǎn.lǐ 广告guǎng.gào
+官方guān.fāng 逛街guàng.jiē
+观察guān.chá 广州guǎng.zhōu
+欢迎huān.yíng 黄金huáng.jīn
+环境huán.jìng 慌张huāng.zhāng
+换行huàn.háng 晃动huàng.dòng
+款项kuǎn.xiàng 框架kuàng.jià
+宽度kuān.dù 矿产kuàng.chǎn
+专业zhuān.yè 状态zhuàng.tài
+转换zhuǎn.huàn 装备zhuāng.bèi
+传统chuán.tǒng 窗口chuāng.kǒu
+穿过chuān.guò 创意chuàng.yì
+船票chuán.piào 床单chuáng.dān
+`],
+ ['z','zh','平翘舌音','字 zì 的声母只需 z，制 zhì 先敲 z 再敲 h。',`
+资料zī.liào 知识zhī.shi
+自动zì.dòng 制作zhì.zuò
+字体zì.tǐ 质量zhì.liàng
+总计zǒng.jì 重要zhòng.yào
+在线zài.xiàn 摘要zhāi.yào
+早上zǎo.shang 照片zhào.piàn
+造型zào.xíng 招聘zhāo.pìn
+增加zēng.jiā 整体zhěng.tǐ
+暂存zàn.cún 展示zhǎn.shì
+组织zǔ.zhī 主动zhǔ.dòng
+最后zuì.hòu 追踪zhuī.zōng
+座位zuò.wèi 桌面zhuō.miàn
+责任zé.rèn 折扣zhé.kòu
+资源zī.yuán 指标zhǐ.biāo
+总结zǒng.jié 中心zhōng.xīn
+载体zài.tǐ 债务zhài.wù
+`],
+ ['c','ch','平翘舌音','词 cí 用 c，迟 chí 要加 h。注意区别声母，韵母不变。',`
+词语cí.yǔ 迟到chí.dào
+次数cì.shù 持续chí.xù
+此时cǐ.shí 尺寸chǐ.cùn
+测试cè.shì 车辆chē.liàng
+参考cān.kǎo 产业chǎn.yè
+采用cǎi.yòng 拆分chāi.fēn
+仓储cāng.chǔ 常用cháng.yòng
+操作cāo.zuò 超过chāo.guò
+粗略cū.lüè 出发chū.fā
+从前cóng.qián 充值chōng.zhí
+层级céng.jí 成功chéng.gōng
+错误cuò.wù 戳穿chuō.chuān
+催促cuī.cù 吹风chuī.fēng
+菜单cài.dān 差旅chāi.lǚ
+材料cái.liào 柴油chái.yóu
+促进cù.jìn 处理chǔ.lǐ
+`],
+ ['s','sh','平翘舌音','四 sì 只敲 s，十 shí 还要加 h。练习时先想整个字的读音。',`
+四月sì.yuè 时间shí.jiān
+思考sī.kǎo 使用shǐ.yòng
+司机sī.jī 事情shì.qing
+私人sī.rén 视频shì.pín
+速度sù.dù 数据shù.jù
+素材sù.cái 输入shū.rù
+搜索sōu.suǒ 收到shōu.dào
+三天sān.tiān 删除shān.chú
+随时suí.shí 睡眠shuì.mián
+所有suǒ.yǒu 说明shuō.míng
+色彩sè.cǎi 设备shè.bèi
+扫描sǎo.miáo 稍后shāo.hòu
+损失sǔn.shī 顺序shùn.xù
+散步sàn.bù 山顶shān.dǐng
+算式suàn.shì 拴住shuān.zhù
+似乎sì.hū 市场shì.chǎng
+`],
+ ['n','l','易混声母','年 nián 由右手食指敲 n，连 lián 由右手无名指敲 l。',`
+年度nián.dù 连接lián.jiē
+内容nèi.róng 类型lèi.xíng
+能源néng.yuán 冷静lěng.jìng
+男性nán.xìng 栏目lán.mù
+年龄nián.líng 联合lián.hé
+那边nà.biān 拉开lā.kāi
+牛奶niú.nǎi 流程liú.chéng
+努力nǔ.lì 路线lù.xiàn
+农业nóng.yè 龙井lóng.jǐng
+脑海nǎo.hǎi 老师lǎo.shī
+女士nǚ.shì 旅行lǚ.xíng
+你们nǐ.men 理解lǐ.jiě
+宁可nìng.kě 另外lìng.wài
+暖气nuǎn.qì 乱序luàn.xù
+难度nán.dù 蓝图lán.tú
+纽带niǔ.dài 留言liú.yán
+`],
+ ['f','h','易混声母','分 fēn 的 f 在左手食指下，痕 hén 的 h 由右手食指敲。',`
+分配fēn.pèi 痕迹hén.jì
+发送fā.sòng 哈欠hā.qian
+翻译fān.yì 函数hán.shù
+范围fàn.wéi 韩国hán.guó
+方便fāng.biàn 行业háng.yè
+方向fāng.xiàng 航班háng.bān
+房间fáng.jiān 航空háng.kōng
+费用fèi.yòng 黑色hēi.sè
+风格fēng.gé 衡量héng.liáng
+封装fēng.zhuāng 恒温héng.wēn
+服务fú.wù 互相hù.xiāng
+复习fù.xí 护照hù.zhào
+否定fǒu.dìng 后台hòu.tái
+负责fù.zé 户外hù.wài
+`],
+ ['l','r','易混声母','路 lù 用无名指敲 l，入 rù 用左手食指敲 r。',`
+路径lù.jìng 入口rù.kǒu
+录入lù.rù 如果rú.guǒ
+例如lì.rú 日期rì.qī
+篮球lán.qiú 然后rán.hòu
+冷却lěng.què 仍旧réng.jiù
+楼层lóu.céng 柔和róu.hé
+轮次lún.cì 润色rùn.sè
+浪漫làng.màn 让步ràng.bù
+乐观lè.guān 热门rè.mén
+历史lì.shǐ 日常rì.cháng
+陆地lù.dì 乳白rǔ.bái
+劳累láo.lèi 绕行rào.xíng
+`],
+ ['f','hu','易混声母','发 fā 只需 f，花 huā 要把 h 和 u 都打出来。',`
+发生fā.shēng 花费huā.fèi
+法律fǎ.lǜ 画面huà.miàn
+发票fā.piào 话题huà.tí
+反应fǎn.yìng 环节huán.jié
+饭店fàn.diàn 换乘huàn.chéng
+反复fǎn.fù 缓存huǎn.cún
+方式fāng.shì 黄昏huáng.hūn
+方法fāng.fǎ 慌忙huāng.máng
+放松fàng.sōng 黄色huáng.sè
+反馈fǎn.kuì 欢乐huān.lè
+繁忙fán.máng 幻想huàn.xiǎng
+防止fáng.zhǐ 谎言huǎng.yán
+防护fáng.hù 皇宫huáng.gōng
+访问fǎng.wèn 荒野huāng.yě
+`]
+];
+// Vocabulary, selection, and tone-aware hints
+const spell=s=>s.toLowerCase().normalize('NFD').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f\s·']/g,'');
+const wordMap=new Map(),dictionary=[];
+const topics=sources.map(([a,b,kind,tip,raw],id)=>{
+ const list=raw.trim().split(/\s+/).map((str,index)=>{
+  const han=str.slice(0,2),tone=str.slice(2).split('.'),plain=tone.map(spell),sound=index%2?b:a;
+  const offset=id<5?plain[0].length-sound.length:0;
+  const w={han,tone,plain,sound,offset,group:id,index};
+  dictionary.push(w);wordMap.set(han,w);return w;
+ });
+ list.forEach((w,i)=>w.other=list[i^1].han);
+ return {id,label:a+' / '+b,kind,tip,list};
+});
+function soundTag(w){
+ const t=Array.from(w.tone[0].normalize('NFC')),start=w.offset,end=start+w.sound.length;
+ return t.slice(0,start).join('')+'<em>'+t.slice(start,end).join('')+'</em>'+t.slice(end).join('');
+}
+const pinyinWord=w=>soundTag(w)+' '+w.tone[1];
+function pyMistakes(){
+ const data=new Map();
+ for(const rec of db.log.slice(-60))for(const han of rec.pyWrong||[])if(wordMap.has(han))data.set(han,1+(data.get(han)||0));
+ return data;
+}
+function preset(id){
+ const saved=db.pyOptions;
+ if(id===18&&saved&&saved.groups?.every(g=>topics[g])&&(!saved.items||saved.items.every(k=>wordMap.has(k))))return structuredOptions(saved);
+ return {groups:id===7?[0]:id===8?[1]:[0,1],form:id===10||id===18?'word':'char',mode:id===9?'recall':'guide',size:12,items:[]};
+}
+function structuredOptions(obj){return {...obj,groups:[...obj.groups],items:[...(obj.items||[])]}}
+function makePinyin(l,shuffle=false,override=null){
+ const cfg=structuredOptions(override||preset(l.id));
+ let picked=[];
+ if(cfg.items.length){
+  const names=Array.from(new Set(cfg.items)).filter(t=>wordMap.has(t));
+  if(names.length)picked=(shuffle||cfg.mode==='recall'?mix(names):names).slice(0,cfg.size).map(k=>wordMap.get(k));
+ }
+ if(!picked.length){
+  if(!cfg.groups.length)cfg.groups=[0,1];
+  let queues=cfg.groups.map(g=>{
+   const pool=topics[g].list;
+   let pairs=Array.from({length:pool.length/2},(_,i)=>pool.slice(2*i,2*i+2));
+   if(shuffle||l.id===18||cfg.mode==='recall')pairs=mix(pairs);
+   return pairs.map((p,i)=>i%2?p.reverse():p);
+  });
+  if(cfg.groups.length>cfg.size/2)queues=mix(queues);
+  if(cfg.mode==='recall'){
+   queues=queues.map(q=>mix(q.flat()));
+   while(picked.length<cfg.size&&queues.some(q=>q.length)){
+    for(const q of mix(queues))if(q.length&&picked.length<cfg.size)picked.push(q.shift());
+   }
+   picked=mix(picked);
+  }else{
+   const carry=[];
+   while(picked.length<cfg.size&&queues.some(q=>q.length)){
+    for(const q of queues){
+     if(!q.length||picked.length>=cfg.size)continue;
+     const pair=q.shift();
+     if(queues.length>cfg.size/2){picked.push(pair[0]);carry.push(pair[1])}
+     else picked.push(...pair);
+    }
+    if(queues.length>cfg.size/2)picked.push(...carry.splice(0,cfg.size-picked.length));
+   }
+  }
+ }
+ const tokens=[];let text='';
+ for(const w of picked.slice(0,cfg.size)){
+  const latin=cfg.form==='word'?w.plain.join(''):w.plain[0];
+  tokens.push({han:w.han,word:w,latin,start:text.length,end:text.length+latin.length});
+  text+=latin+' ';
+ }
+ return {text,tokens,cfg};
+}
+function pyLabel(){
+ const c=task.cfg;
+ if(c.tag)return c.tag;
+ if(c.items.length)return '自选字词';
+ return c.groups.length===1?topics[c.groups[0]].label:c.groups.length===2?c.groups.map(g=>topics[g].label.replaceAll(' ','')).join(' · '):'混合辨音';
+}
+function isRecall(){return Boolean(lesson?.py&&task.cfg?.mode==='recall')}
+function activeTokenHidden(t=activeUnit()){
+ return isRecall()&&t&&run.i<=t.end&&!run.pyShown.has(t.han);
+}
+function toneText(t){
+ return task.cfg.form==='word'?t.word.tone.join(' '):t.word.tone[0];
+}
+function showPyPrompt(){
+ const single=task.cfg.form==='char',idx=Math.max(0,task.tokens.findIndex(t=>t.end>=run.i));
+ const count=innerWidth<=515?(single?2:1):innerWidth<=735?(single?3:2):single?4:3;
+ const first=Math.floor(idx/count)*count;
+ const sel=task.tokens.slice(first,first+count);
+ $('prompt').innerHTML='<div class="pyline" style="--cols:'+count+'">'+sel.map(t=>{
+   const w=t.word,focus=run.i>=t.start&&run.i<=t.end,cover=activeTokenHidden(t);
+   const past=run.i>t.end,alert=run.pyWrong.has(t.han);
+   const top=single?soundTag(w):pinyinWord(w);
+   let row='';
+   if(cover){
+    const partial=focus?task.text.slice(t.start,run.i):'';
+    row='<span class="conceal">'+esc(partial)+(focus?'<i></i>':'')+'</span>';
+   }else{
+    for(let i=t.start;i<t.end;i++){
+     const cls=i<run.i?(run.bad.has(i)?'pastErr':'done'):i===run.i?'live'+(run.last?' bad':''):'';
+     row+=`<span class="glyph ${cls}">${task.text[i]}</span>`;
+    }
+    if(focus&&run.i===t.end)row+='<span class="glyph live space pySpace'+(run.last?' bad':'')+'"></span>';
+   }
+   return `<div class="pyitem${focus?' active':''}${past?' passed':''}${past&&alert?' hadError':''}">
+     <div class="pyTone">${cover?'':top}</div>
+     <div class="pyHan">${single?esc(w.han[0])+`<small>（${w.han}）</small>`:w.han}</div>
+     <div class="pyLatin">${row}</div>
+    </div>`;
+ }).join('')+'</div>';
+ $('reveal').hidden=!isRecall();
+ $('reveal').disabled=!activeTokenHidden();
+}
+function pyCue(){
+ const t=activeUnit();if(!t)return;
+ if(activeTokenHidden(t)){hint('用英文输入全拼，空格确认。按 ? 查看本题拼音。');return}
+ const w=t.word;
+ if(run.i===t.end){hint('按空格确认「'+t.han+'」'+(task.cfg.form==='char'?'的首字':'')+'。');return}
+ if(t.latin.includes('v')){hint('ü 用 v 输入。'+toneText(t)+' 敲 '+t.latin+'，空格确认。');return}
+ if(!run.started){hint(task.cfg.form==='char'?'英文输入，只打首字的无声调拼音，空格确认。':'英文输入，连打整个词的无声调拼音，空格确认。');return}
+ if(run.i-t.start>=w.plain[0].length){hint('词内不用空格。继续敲「'+w.han[1]+'」的 '+w.plain[1]+'。');return}
+ const ref=wordMap.get(w.other);
+ hint(`${w.han[0]} ${w.tone[0]} 用 ${w.sound}，${ref.han[0]} ${ref.tone[0]} 用 ${ref.sound}。`);
+}
+function revealUnit(){
+ const t=activeUnit();if(!t||!activeTokenHidden(t)||dialog.open)return;
+ run.pyShown.add(t.han);run.pyAsked.add(t.han);run.helped=true;
+ refresh(true);focusBoard();
+ hint(`${t.han} · ${toneText(t)}，输入 ${t.latin} 后按空格。`);
+}
+function pyError(c,ch){
+ const t=activeUnit(),w=t.word,other=wordMap.get(w.other),j=run.i-t.start;
+ const s=w.plain[0],alternative=other.plain[0]+t.latin.slice(s.length)+' ';
+ let diff=0;while(diff<s.length&&s[diff]===alternative[diff])diff++;
+ const wrongChar=ch.toLowerCase();
+ const contrast=j===diff&&wrongChar===alternative[diff];
+ const letters=t.latin.slice(0,j);
+ const endsHere=j===s.length||j===t.latin.length;
+ const nasalEnd=j+1===s.length||j+1===t.latin.length;
+ const extra=endsHere&&/[aei]n$/.test(letters)&&wrongChar==='g'&&c!=='g';
+ const miss=nasalEnd&&/[aei]n$/.test(letters)&&c==='g'&&(wrongChar===' '||wrongChar===t.latin[j+1]);
+ if(!run.bad.has(run.i)){if(extra)run.gExtra++;if(miss)run.gMiss++}
+ run.pyWrong.add(t.han);run.pyShown.add(t.han);
+ if(contrast||extra||miss)run.pyContrast.add(t.han);
+ let why=extra?'多按了 g':miss?'漏按了 g':contrast?`${w.han[0]} 用 ${w.sound}，${other.han[0]} 用 ${other.sound}`:ch.toLowerCase()===c?'请用小写':`误按 ${showKey(ch)}`;
+ if(c==='v')why='ü 要敲 v';
+ return `${task.cfg.form==="char"?w.han[0]:w.han} · ${toneText(t)}，${why}。请按 ${showKey(c)}。`;
+}
+function pySummary(){
+ const wrong=[...run.pyWrong],study=[...new Set([...wrong,...run.pyAsked])];
+ let html=`<div class="chips"><span>错词 ${wrong.length} 个</span><span>主动提示 ${run.pyAsked.size} 次</span>`;
+ if(run.gMiss||run.gExtra||task.tokens.some(t=>t.word.group<5))html+=`<span>漏按 g · ${run.gMiss} 处</span><span>多按 g · ${run.gExtra} 处</span>`;
+ html+='</div>';
+ if(study.length){
+  html+='<h3>本轮需要复习</h3><div class="reviewWords">'+study.map(k=>{
+   const w=wordMap.get(k),alt=wordMap.get(w.other);
+   return `<div><b>${w.han}</b> ${pinyinWord(w)}<small>对照　${alt.han} ${pinyinWord(alt)}</small></div>`;
+  }).join('')+'</div>';
+ }
+ return html;
+}
+function reviewPinyin(items,form,tag){
+ if(!items.length)return;
+ const cfg={form,mode:'recall',groups:[...new Set(items.map(k=>wordMap.get(k).group))],items:[...items],size:Math.max(12,items.length),tag};
+ go(18,false,false,makePinyin(lessons[18],false,cfg));
+}
+function pyHistory(){
+ const list=[...pyMistakes()].sort((a,b)=>b[1]-a[1]);
+ if(!list.length)return '';
+ return `<h3>拼音错词本</h3><div class="chips">${list.slice(0,8).map(([k,n])=>`<span>${k}　${pinyinWord(wordMap.get(k))} · ${n} 轮</span>`).join('')}</div>
+ <button id="redoPy" class="secondary">选词复习</button>`;
+}
+function openBank(onlyErrors=false){
+ const base=lesson.py?task.cfg:preset(18);
+ const config=structuredOptions(base);
+ const selected=new Set(onlyErrors?[]:config.items);
+ let groups=new Set(config.groups),filter=onlyErrors?'errors':'topics',query='',limit= [6,12,24].includes(config.size)?config.size:12;
+ let form=config.form,mode=onlyErrors?'recall':config.mode,pool=[],startList=[];
+ const mistakes=pyMistakes();
+ const segmented=(role,items,value)=>`<div class="segment" role="group">${items.map(([v,label])=>`<button data-${role}="${v}" aria-pressed="${value===v}">${label}</button>`).join('')}</div>`;
+ const topicPane=['前后鼻音','平翘舌音','易混声母'].map(name=>`<div class="setTitle">${name}</div><div class="topicset">${topics.filter(t=>t.kind===name).map(t=>`<button data-g="${t.id}">${t.label}</button>`).join('')}</div>`).join('');
+ const html=`<p class="bankIntro">${dictionary.length} 个常用词 · ${topics.length} 组易混音。多选音组，或直接勾选想练的字词。</p>
+ <div class="lexGrid">
+ <aside class="catalog">
+ <div class="presets"><button id="usual" title="练习 in / ing 与 en / eng">in + en 专项</button><button id="all" class="textBtn">全选</button><button id="none" class="textBtn">清空</button></div>
+ ${topicPane}
+ <p class="tipText" id="soundTip"></p>
+ </aside>
+ <div class="lexRight">
+ <div class="lexBar">
+ <div class="filters"><button data-filter="topics">音组词库</button><button data-filter="errors">错词本 <span>${mistakes.size}</span></button><button data-filter="picked">已选 <span id="badge"></span></button></div>
+ <input id="wordSearch" type="search" placeholder="全库搜汉字或拼音" aria-label="全库搜汉字或拼音" autocomplete="off" spellcheck="false"></div>
+ <div class="listSummary"><span id="listSummary"></span><button id="selectFound" class="textBtn">勾选当前结果</button><button id="deselect" class="textBtn">取消勾选</button></div>
+ <div class="lexRows" id="lexRows" aria-label="易错字词"></div>
+ </div>
+ </div>
+ <div class="lexChoice">
+ <div><span>练什么</span>${segmented('form',[['char','单字'],['word','词语']],form)}</div>
+ <div><span>提示</span>${segmented('mode',[['guide','跟打'],['recall','默写']],mode)}</div>
+ <div><span>每轮</span>${segmented('size',[[6,'6 题'],[12,'12 题'],[24,'24 题']],limit)}</div>
+ </div>
+ <div class="lexGo"><div><b id="bankStatus"></b><p class="note" id="bankNote"></p></div><button class="primary" id="beginPy">开始练习</button></div>`;
+ popup('bank','拼音词库',html,true);
+ const rows=$('lexRows'),search=$('wordSearch');
+ function resetQuery(){query='';search.value=''}
+ function updateFooter(){
+  const manual=selected.size>0;
+  const n=manual?selected.size:pool.length;
+  $('badge').textContent=selected.size;
+  $('deselect').disabled=!manual;
+  $('selectFound').disabled=!pool.length||pool.every(w=>selected.has(w.han));
+  $('beginPy').disabled=n===0;
+  $('beginPy').textContent=n?'开始练习 · '+Math.min(limit,n)+' 题':'选择字词';
+  const source=manual?'已勾选 '+n+' 词，只练勾选项':query?'搜索结果 · '+n+' 词':filter==='errors'?'近 60 轮错词 · '+n+' 词':filter==='picked'?'还未勾选字词':groups.size+' 组 · '+n+' 词';
+  $('bankStatus').textContent=source+(n>limit&&manual?'，随机抽取 '+limit+' 题':'');
+  $('bankNote').textContent=(form==='char'?'只输入首字的拼音。':'连打整个词的拼音。')+(mode==='recall'?'默写时隐藏答案，按 ? 或打错时显示。':'跟打时显示声调，输入不用敲声调。');
+ }
+ function paintChoices(){
+  for(const [k,v] of [['mode',mode],['form',form],['size',limit]])dialog.querySelectorAll('[data-'+k+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[k]===String(v))));
+  updateFooter();
+ }
+ function paintCatalog(rewind=true){
+  dialog.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(filter==='topics'&&!query&&groups.has(+b.dataset.g))));
+  dialog.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)));
+  $('all').disabled=filter==='topics'&&!query&&groups.size===topics.length;
+  if(query){
+   const q=spell(query),toneQuery=query.normalize('NFC').toLowerCase().replace(/[\s·']/g,'');
+   const marked=/[\u0300\u0301\u0304\u030c]/u.test(toneQuery.normalize('NFD'));
+   pool=dictionary.filter(w=>w.han.includes(query)||(marked?w.tone.join('').includes(toneQuery):q&&w.plain.join('').includes(q)));
+  }else if(filter==='errors')pool=[...mistakes].sort((a,b)=>b[1]-a[1]).map(([k])=>wordMap.get(k));
+  else if(filter==='picked')pool=[...selected].map(k=>wordMap.get(k));
+  else pool=topics.filter(t=>groups.has(t.id)).flatMap(t=>t.list);
+  $('listSummary').textContent=(query?'全库搜索':filter==='errors'?'近 60 轮':filter==='picked'?'勾选清单':'橙色标出易混部分')+' · '+pool.length+' 词';
+  $('soundTip').textContent=groups.size===1&&!query&&filter==='topics'?topics[[...groups][0]].tip:'先练单字，再放进词语里。搜整词时可输入中文、拼音或带声调的拼音，ü 也能写成 v。';
+  const contents=[];
+  let prev=-1;
+  for(const w of pool){
+   const g=topics[w.group];
+   if(w.group!==prev&&filter==='topics'&&!query){
+    contents.push(`<h4>${g.label}<small>${g.list.length} 词</small></h4>`);prev=w.group;
+   }
+   contents.push(`<button class="lexWord" data-word="${w.han}" aria-pressed="${selected.has(w.han)}"><i>${icon('check')}</i><span>${w.han}</span><span class="reading">${pinyinWord(w)}</span>${mistakes.has(w.han)?`<small title="有误按的轮数">错 ${mistakes.get(w.han)}</small>`:''}</button>`);
+  }
+  rows.innerHTML=contents.join('')||`<div class="noWord">${query?'没有找到匹配词语，试试单个汉字或一段拼音。':filter==='errors'?'还没有错词。完成一轮拼音练习后，打错的字词会收在这里。':filter==='picked'?'在词库中勾选字词，就能组成自己的练习。':'请先选一个音组，或搜索要练的词。'}</div>`;
+  if(rewind)rows.scrollTop=0;
+  updateFooter();
+ }
+ function startRound(){
+  if(selected.size)startList=[...selected];
+  else if(query||filter!=='topics')startList=pool.map(w=>w.han);
+  else startList=[];
+  if(startList.length>limit)startList=mix(startList);
+  const playGroups=startList.length?[...new Set(startList.map(k=>wordMap.get(k).group))]:[...groups];
+  if(!playGroups.length)return;
+  const cfg={mode,form,groups:playGroups,items:startList,size:limit};
+  if(filter==='errors'&&!query)cfg.tag='错词复习';
+  const item=lessons[18];
+  db.pyOptions=cfg;save();
+  go(18,false,false,makePinyin(item,false,cfg));
+ }
+ search.oninput=()=>{query=search.value.trim();if(query)filter='topics';paintCatalog()};
+ $('body').onclick=e=>{
+  if(pageType!=='bank')return;
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if('word'in d){
+   const k=d.word;
+   if(selected.has(k))selected.delete(k);else selected.add(k);
+   if(filter==='picked')paintCatalog(false);
+   else{b.setAttribute('aria-pressed',String(selected.has(k)));updateFooter()}
+   return;
+  }
+  if('form'in d){form=d.form;paintChoices();return}
+  if('mode'in d){mode=d.mode;paintChoices();return}
+  if('size'in d){limit=+d.size;paintChoices();return}
+  if(b.id==='beginPy'){startRound();return}
+  if(b.id==='deselect'){selected.clear();paintCatalog(false);return}
+  if(b.id==='selectFound'){pool.forEach(w=>selected.add(w.han));paintCatalog(false);return}
+  if('filter'in d){filter=d.filter;if(filter==='errors')selected.clear();resetQuery();paintCatalog();return}
+  if('g'in d){
+   const id=+d.g;
+   if(query||filter!=='topics')groups=new Set([id]);
+   else if(groups.has(id))groups.delete(id);else groups.add(id);
+  }else if(b.id==='all')groups=new Set(topics.map(t=>t.id));
+  else if(b.id==='none'){groups.clear();selected.clear()}
+  else if(b.id==='usual'){groups=new Set([0,1]);selected.clear()}
+  else return;
+  filter='topics';resetQuery();paintCatalog();
+ };
+ paintCatalog();
+}
+const words='notice action message reply separate calendar tomorrow available agenda board conference appointment decision prepare minutes order documents file travel delivery project manager window change information payment presentation invoice urgent receipt follow arrange morning afternoon booking review arrange attention success necessary tomorrow efficient difference colleague writing contact report prepare business excellent meeting receive budget approve training confirm office details date update required double subject summary invitation discuss attach travel reservation'.split(' ');
+const english=[
+ 'Please confirm the meeting time and share the agenda with our team.',
+ 'The final report is ready. I have attached a copy for your review.',
+ 'We have reserved a quiet room for the conference on Friday morning.',
+ 'Could you send the revised estimate before the end of the day?',
+ 'Our visitors will arrive at the main entrance at ten this morning.',
+ 'I will update the calendar once the director confirms the new date.',
+ 'Thank you for the quick reply. We will keep the original schedule.',
+ 'Please check the details on the invoice and send it to the finance team.',
+ 'The weekly meeting will begin at 9:30 in the small room on the third floor.',
+ 'All staff should complete the form and return it by Friday afternoon.',
+ 'We agreed to review the budget in April and prepare a written summary.',
+ 'The workshop has moved to Room 206. Please update the invitation.',
+ 'I have prepared the notes and listed the tasks that still need an owner.',
+ 'The office is closed on Monday. Normal hours will resume on Tuesday.',
+ 'Could you ask the hotel to print a receipt for the visiting team?',
+ 'There are two items on the agenda. We will discuss the timeline first.',
+ 'Please find the latest draft in the shared folder and mark your changes.',
+ 'I will collect the responses and prepare a short briefing for the manager.',
+ 'Send a reminder to the design team before the call begins.',
+ 'We can move the interview to next week if the morning slot is full.'
+];
+const tech=[
+ 'Update the billing service and check the latest deployment logs.',
+ 'The server will retry the request if the connection times out.',
+ 'Review the changes and run the unit tests before the next release.',
+ 'Check the cache settings and compare the response time for each query.',
+ 'Create a new branch and add a test for the missing invoice number.',
+ 'Please confirm that the client can connect to both servers.',
+ 'We need to update the configuration and restart the local service.',
+ 'The new version supports multiple users and faster search results.'
+];
+const chinese=[
+ '请各部门在周五下班前提交本月工作总结，并附上下月的重点工作安排。办公室将统一汇总材料，整理后发给各位负责人确认。',
+ '原定于周三下午举行的项目会议调整至周四上午，会议地点不变。请及时更新日程，如有时间冲突，请提前告知会务人员。',
+ '今天上午的会议主要讨论了新产品的上线计划。各小组已确认任务分工，技术团队将在本周内完成测试并提交结果。',
+ '请在收到通知后核对参会人员名单，确认姓名和联系方式是否准确。如需增加座位，请将具体人数告知前台。',
+ '本次活动分为主题分享和自由交流两个环节。现场提供饮用水和纸笔，请提前十分钟到场并按顺序签到。',
+ '为便于后续查阅，请将合同原件按签署时间整理归档。电子版文件应统一命名，并存放在对应的项目目录中。',
+ '客户提出了两项新的需求，双方同意先评估工作量，再确定交付时间。请将评估结果记录在会议纪要中。',
+ '培训结束后，我们收到了来自不同部门的反馈。大家希望增加实际操作的时间，并在每节课后安排答疑。',
+ '本月的差旅费用将在月底统一结算，请各位同事仔细核对票据。缺少证明材料的申请需要在下周一前补齐。',
+ '经过讨论，团队决定保留原有的服务窗口，并增加线上预约功能。试运行期间将每天记录使用情况，及时处理相关问题。'
+];
+const mix=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function stats(log=db.log.slice(-40)){
+ const result={};for(const r of log)for(const [key,num] of Object.entries(r.errors||{}))result[key]=(result[key]||0)+num;
+ return Object.entries(result).sort((a,b)=>b[1]-a[1]);
+}
+function reviewText(records){
+ let list=stats(records).slice(0,5),res=[];
+ for(const [pair] of list){
+ const [need,got]=[pair[0],pair[2]];
+ const a=need===' '?'':need,b=got===' '?'':got;
+ if(need==='g'&&got===' '||need===' '&&got==='g'){res.push('in ing en eng');continue}
+ if(a&&b&&a!==b)res.push(a+b+a,b+a+b);
+ else if(a||b)res.push((a||b)+'f','j'+(a||b));
+ }
+ const contexts=[...new Set(records.slice().reverse().flatMap(r=>r.contexts||[]))].slice(0,8);
+ return [...res,...contexts].join(' ')||'fj jf dk kd sl ls a; ;a';
+}
+function generate(l,shuffle=false){
+ let tokens=[],text=l.sample;
+ if(l.py)return makePinyin(l,shuffle);
+ if(l.id===17)text=reviewText(db.log.slice(-40));
+ else if(l.id===15)text=mix(english).join(' ');
+ else if(l.cn)text=mix(chinese).join('');
+ else if(shuffle){
+ if(l.id===12)text=mix([...new Set(words)]).slice(0,12).join(' ');
+ else if(l.id===13||l.id===14)text=mix(l.id===13?english:tech).slice(0,2).join(' ');
+ else text=mix(l.sample.split(' ')).join(' ');
+ }
+ return {text,tokens};
+}
+
+
+const dialog=$('modal'),cn=$('cnInput');
+let lesson,task,run,pageType='',restTime=0,ime=false;
+const now=()=>performance.now(), pad=n=>String(n).padStart(2,'0'), clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+const elapsed=()=>run.ms+(run.start===null?0:now()-run.start);
+function stop(){
+ if(run.start!==null){
+ const dt=now()-run.start;run.ms+=dt;restTime+=dt;run.start=null;
+ }
+}
+function start(){
+ if(run.start===null){run.start=now();run.started=true;}
+}
+function go(id,shuffle=false,replay=false,custom=null){
+ if(run)stop();
+ const prev=task,prevLesson=lesson;
+ dismiss(false);
+ lesson=lessons[id]||lessons[0];
+ task=custom||((replay&&prev)?prev:lesson.id===18&&shuffle&&prevLesson===lesson&&prev?.cfg?makePinyin(lesson,true,prev.cfg):generate(lesson,shuffle));
+ run={i:0,start:null,ms:0,started:false,finished:false,total:0,errors:{},pyWrong:new Set(),pyShown:new Set(),pyAsked:new Set(),pyContrast:new Set(),contexts:new Set(),bad:new Set(),gExtra:0,gMiss:0,
+      acc:100,cnScore:0,raw:0,helped:prefs.hands||prefs.hint,unrated:false,space:0,lines:[],last:false};
+ ime=false;
+ if(lesson.id!==17){db.last=lesson.id;save()}
+ for(const k of [...pressed])release(k);
+ $('category').textContent=families[lesson.cat];
+ const group=lessons.filter(l=>l.cat===lesson.cat);
+ $('which').textContent=lesson.id===17?'个性练习':`第 ${group.indexOf(lesson)+1} / ${group.length} 课`;
+ $('name').textContent=lesson.name;
+ $('reveal').hidden=true;
+ if(lesson.py){
+  $('which').textContent=(task.cfg.form==='char'?'单字':'词语')+' · '+(isRecall()?'默写':'跟打');
+  $('name').textContent=pyLabel();
+ }
+ $('unit').textContent=unit(lesson);
+ $('clockLabel').textContent=lesson.timed?'剩余':'用时';
+ $('prompt').hidden=lesson.cn;$('chinese').hidden=!lesson.cn;
+ $('prompt').classList.toggle('py',lesson.py);
+ $('shuffle').hidden=lesson.id===17;
+ $('showHint').disabled=lesson.cn||isRecall();
+ $('showHands').disabled=lesson.cn||isRecall();
+ cn.value='';cn.readOnly=false;
+ cn.maxLength=task.text.length+15;
+ $('keyboard').classList.remove('silent');
+ syncOptions();layoutText();refresh(true);
+ if(lesson.cn){cn.focus({preventScroll:true});paintChinese()}
+ else $('prompt').focus({preventScroll:true});
+}
+function unit(l){return l.cn?'字/分':l.cat===3||l.id===15?'WPM':'键/分'}
+function layoutText(){
+ if(lesson.cn||lesson.py)return;
+ let offset=0;const lines=[],max=innerWidth<531?20:innerWidth<761?26:29;
+ while(offset<task.text.length){
+  let end=Math.min(offset+max,task.text.length);
+  if(end<task.text.length){const last=task.text.lastIndexOf(' ',end);if(last>=offset)end=last+1}
+  lines.push({start:offset,end});offset=end;
+ }
+ run.lines=lines;
+}
+function paintText(){
+ if(lesson.py){showPyPrompt();return}
+ let current=run.lines.findIndex(o=>run.i<o.end);
+ if(current<0)current=run.lines.length-1;
+ const first=Math.max(0,Math.min(Math.max(0,run.lines.length-2),current));
+ const display=run.lines.slice(first,first+2);
+ function glyph(i,tail=false){
+  const c=task.text[i],active=i===run.i;
+  return '<span class="glyph'+(c===' '?' space':'')+(tail?' tail':'')+(i<run.i?(run.bad.has(i)?' pastErr':' done'):active?' live'+(run.last?' bad':''):'')+'">'+esc(c)+'</span>';
+ }
+ $('prompt').innerHTML=display.map(({start,end})=>{
+  let line='';
+  for(let i=start;i<end;i++)line+=glyph(i,i===end-1&&task.text[i]===' ');
+  return '<div class="tline">'+line+'</div>';
+ }).join('');
+}
+function paintChinese(){
+ // Align the committed input to the nearest prefix. An omission should not mark the entire line wrong.
+ const ref=task.text,input=cn.value,n=input.length,m=Math.min(ref.length,n+Math.max(12,Math.floor(n*.35)));
+ const d=[Uint16Array.from({length:m+1},(_,j)=>j)];
+ for(let i=1;i<=n;i++){
+ const row=new Uint16Array(m+1);row[0]=i;const prev=d[i-1];
+ for(let j=1;j<=m;j++)row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(input[i-1]===ref[j-1]?0:1));
+ d.push(row);
+ }
+ let j=Math.min(n,m);
+ for(let k=0;k<=m;k++)if(d[n][k]<d[n][j])j=k;
+ const pos=j,dist=d[n][pos],alignment=[];
+ let i=n,matches=0;
+ while(i>0||j>0){
+ if(i&&j&&d[i][j]===d[i-1][j-1]+(input[i-1]===ref[j-1]?0:1)){
+ if(input[i-1]===ref[j-1]){alignment[j-1]='done';matches++}else alignment[j-1]='bad';
+ i--;j--;
+ }else if(j&&d[i][j]===d[i][j-1]+1){alignment[--j]='bad'}else i--;
+ }
+ run.i=pos;run.raw=n;run.cnScore=matches;run.acc=n?Math.max(0,100*(1-dist/Math.max(n,pos))):100;
+ const view=$('reference');view.innerHTML=Array.from(ref,(c,k)=>`<span class="${k===pos?'live':alignment[k]||''}">${esc(c)}</span>`).join('');
+ const marker=view.querySelector('.live')||view.lastElementChild;
+ if(marker)view.scrollTop=Math.max(0,marker.offsetTop-view.offsetTop-5);
+ hint(n?`已录入 ${n} 字，匹配 ${matches} 字。可用退格键修改。`:'使用中文输入法，照录上方文字，标点也计入成绩。');
+ updateNumbers();
+}
+function activeUnit(){
+ if(!lesson.py)return null;
+ return task.tokens.find(t=>run.i>=t.start&&run.i<=t.end);
+}
+function hint(s,warn=false){$('hint').textContent=s;$('hint').classList.toggle('warn',warn)}
+function refresh(snap=false){
+ const c=task.text[run.i],masked=isRecall();
+ demoSide=prefs.thumb==='left'?4:prefs.thumb==='right'?5:run.space%2?4:5;
+ target(lesson.cn||masked?null:c,snap);
+ $('hands').style.display=prefs.hands&&!lesson.cn&&!masked?'':'none';
+ $('svgboard').setAttribute('viewBox',prefs.hands&&!lesson.cn&&!masked?'0 0 1000 425':'0 0 1000 347');
+ $('finger').innerHTML='';
+ if(lesson.cn){paintChinese();return}
+ paintText();
+ if(prefs.hint&&desired.length){
+ const d=desired[0],shiftText=desired[1]?`${desired[1].f===0?'左':'右'} Shift + `:'';
+ $('finger').innerHTML=`<span class="keytag">${shiftText}${esc(showKey(d.k))}</span>${fingerNames[d.f]}`;
+ }
+ if(lesson.py)pyCue();
+ else if(!run.started)hint(lesson.cat===1?'切至英文，轻放在 J、K 上。酸痛时按 Esc 停下。':'切换至英文输入，按首键开始练习。');
+ else hint(lesson.tip);
+
+ updateNumbers();
+}
+function scores(){
+ const ms=Math.min(lesson.timed?60000:Infinity,elapsed());
+ const good=lesson.cn?run.cnScore:run.i;
+ const speed=Math.round(good*(unit(lesson)==='WPM'?12000:60000)/Math.max(1000,ms));
+ const acc=lesson.cn?run.acc:run.total?run.i*100/run.total:100;
+ return {ms,speed,good,acc:Math.round(acc*10)/10};
+}
+function todayTime(){
+ const date=new Date().toDateString();
+ return db.log.reduce((sum,r)=>new Date(r.time).toDateString()===date?sum+r.ms:sum,0);
+}
+function updateNumbers(){
+ const {ms,speed,acc}=scores();
+ $('rate').textContent=ms>=1500||run.finished?speed:0;
+ $('accuracy').textContent=(lesson.cn?run.raw:run.total)?acc:'—';
+ $('clock').textContent=clock(lesson.timed?Math.ceil((60000-ms)/1000):ms/1000);
+ $('count').innerHTML=lesson.timed?`<b>${lesson.cn?run.cnScore:run.i}</b> ${lesson.cn?'字':'字符'}`:`<b>${run.i}</b> / ${task.text.length}`;
+ if(lesson.py){
+  const done=task.tokens.filter(t=>run.i>t.end).length;
+  $('count').innerHTML='<b>'+done+'</b> / '+task.tokens.length+' 题';
+  $('progress').style.width=done/task.tokens.length*100+'%';
+ }else $('progress').style.width=(lesson.timed?ms/600:run.i/task.text.length*100)+'%';
+ const today=todayTime()+(run.finished?0:ms);
+ $('daily').textContent='今日 '+(today>=60000?Math.floor(today/60000)+' 分钟':today>=1000?Math.floor(today/1000)+' 秒':'0 分钟');
+}
+function boundary(){
+ if(dialog.open||run.finished)return true;
+ if(lesson.timed&&elapsed()>=60000){finish();return true}
+ if(!lesson.timed&&prefs.rest>0&&restTime+elapsed()-run.ms>=prefs.rest*1000){pause(true);return true}
+ return false;
+}
+function type(ch,mouse=false){
+ if(boundary()||lesson.cn)return;
+ if(mouse)run.unrated=true;
+ start();
+ const c=task.text[run.i],wrong=c!==ch;
+ run.total++;run.last=wrong;
+ depress(baseKey(ch),wrong);clickSound(wrong);
+ if(wrong){
+ const pair=c+'|'+ch;run.errors[pair]=(run.errors[pair]||0)+1;
+ const word=task.text.slice(0,run.i).split(' ').pop()+task.text.slice(run.i).split(' ')[0];
+ if(word)run.contexts.add(word);
+ const msg=lesson.py?pyError(c,ch):ch.toLowerCase()===c.toLowerCase()?'留意大小写和 Caps Lock，按原文输入。':'误按了 '+showKey(ch)+'，请按 '+showKey(c)+'。';
+ run.bad.add(run.i);
+ paintText();hint(msg,true);updateNumbers();return;
+ }
+ if(prefs.hands&&desired.length&&!isRecall()){for(const d of desired){let p=pose(d.f,d.k);handState[d.f]={x:p.x,y:p.y+5}}}
+ if(c===' ')run.space++;
+ run.i++;
+ if(run.i===task.text.length){finish();return}
+ refresh();
+}
+function capture(e){
+ if(dialog.open||run.finished||e.defaultPrevented)return;
+ if(e.key==='Escape'&&!e.isComposing&&!ime){e.preventDefault();pause();return}
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.target instanceof HTMLButtonElement&&(e.key===' '||e.key==='Enter'))return;
+ if(lesson.cn){
+ if(e.target===cn&&e.code){
+ const actual=/^Key[A-Z]$/.test(e.code)?e.code[3].toLowerCase():/^Digit[0-9]$/.test(e.code)?e.code[5]:({Space:' ',Enter:'Enter',Comma:',',Period:'.',Backspace:'Backspace',Semicolon:';',Slash:'/'}[e.code]);
+ if(actual)depress(actual);
+ }
+ if(e.target===cn&&!e.repeat&&(e.key.length===1||e.keyCode===229||e.key==='Process')){
+ if(!boundary())start();
+ }return;
+ }
+ if(e.isComposing||e.keyCode===229||e.key==='Process'||e.key==='Dead'){hint('请先切换到英文或 ABC 输入法，再继续。',true);return}
+ if(isRecall()&&e.key==='?'){e.preventDefault();revealUnit();return}
+ if(e.key==='Shift'){depress(e.code==='ShiftRight'?'RShift':'LShift');return}
+ if(e.key==='Backspace'){e.preventDefault();hint('错键不会前进，直接敲正确的键即可。');return}
+ if(e.key.length!==1)return;
+ e.preventDefault();
+ if(e.repeat)return;
+ if(!positions[baseKey(e.key)]){hint('请使用英文半角输入和标准 QWERTY 键盘。',true);return}
+ if(e.target!==$('prompt'))$('prompt').focus({preventScroll:true});
+ type(e.key);
+}
+document.addEventListener('keydown',capture);
+cn.addEventListener('compositionstart',()=>{if(!boundary()){start();ime=true}});
+cn.addEventListener('compositionend',()=>{ime=false;if(!run.finished&&!dialog.open){paintChinese();if(run.i===task.text.length)finish()}});
+cn.addEventListener('input',e=>{
+ if(ime||e.isComposing||run.finished||dialog.open)return;
+ if(boundary())return;
+ start();paintChinese();
+ if(run.i===task.text.length)finish();
+});
+cn.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak'||e.inputType==='insertFromPaste')e.preventDefault()});
+for(const evt of ['paste','drop'])cn.addEventListener(evt,e=>{e.preventDefault();hint('计时练习请手动录入。',true)});
+$('keyboard').addEventListener('click',e=>{
+ const k=e.target.closest('.key')?.dataset.key;
+ if(!k||lesson.cn||run.finished||dialog.open)return;
+ if(k.length>1){depress(k);return}
+ const c=task.text[run.i];
+ type(baseKey(c)===k?c:k,true);
+});
+setInterval(()=>{if(run?.start!==null&&!dialog.open&&!run.finished&&!boundary())updateNumbers()},160);
+window.addEventListener('resize',()=>{if(!run||run.finished)return;layoutText();if(!lesson.cn)paintText();else paintChinese()});
+window.addEventListener('blur',()=>{if(run?.start!=null&&!run.finished&&!dialog.open)pause(false,true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run?.start!=null&&!run.finished&&!dialog.open)pause(false,true)});
+
+
+function focusBoard(){
+ if(lesson.cn)cn.focus({preventScroll:true});
+ else $('prompt').focus({preventScroll:true});
+}
+function dismiss(resume=true){
+ if(dialog.open)dialog.close();
+ pageType='';
+ if(!resume)return;
+ if(run.finished){go(lesson.id,true);return}
+ if(lesson.cn){ime=false;paintChinese()}
+ focusBoard();if(run.started)hint('已暂停计时，按下一个键继续。');
+}
+function popup(kind,title,html,wide=false){
+ stop();$('body').onclick=null;pageType=kind;dialog.classList.toggle('wide',wide);
+ $('body').innerHTML=`<h2 id="dialogTitle">${title}</h2>${html}`;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ const focus=dialog.querySelector('[autofocus]')||$('close');focus.focus({preventScroll:true});
+}
+$('close').onclick=()=>dismiss();
+dialog.oncancel=e=>{e.preventDefault();dismiss()};
+dialog.onclick=e=>{const rect=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))dismiss()};
+function pause(rest=false,blur=false){
+ popup('pause',rest?'让双手休息一下':blur?'已自动暂停':'练习已暂停',
+ `<p>${rest?'已到设置的休息间隔。':blur?'窗口失去焦点，计时已停止。':'当前进度已保留。'}把手从键盘上放下来，放松肩膀和手指。</p>
+ <div class="box"><p>如果右手食指和中指有酸痛，今天可以先停在这里。无需刻意把两指分开，也不用强行并拢。</p></div>
+ <div class="actions"><button class="primary" id="resume" autofocus>继续练习</button><button class="secondary" id="quit">结束本轮</button><button class="secondary" id="posture">指法指南</button></div>`);
+ $('resume').onclick=()=>{restTime=0;dismiss()};
+ $('quit').onclick=()=>{restTime=0;if(run.i||run.total||run.raw)finish(true);else go(lesson.id,false,true)};
+ $('posture').onclick=()=>help();
+}
+function showCourses(){
+ const recent=stats();
+ let html='<p>选择课程即可切换。打错时停在原位，改对后再继续。</p><div class="library">';
+ const icons=['keyboard','hand','layers','book','time','target'];
+ families.forEach((name,idx)=>{
+ html+=`<section><h3 class="libtitle">${icon(icons[idx])}${name}</h3>`;
+ for(const item of lessons.filter(l=>l.cat===idx)){
+ const ok=db.log.some(r=>r.lesson===item.id&&r.complete&&r.acc>=prefs.acc);
+ const disabled=item.id===17&&!recent.length;
+ html+=`<button class="lesson${item.id===lesson.id?' active':''}" data-id="${item.id}" ${disabled?'disabled':''}><span>${item.name}<small>${disabled?'尚无错键，完成一轮后再试':item.desc}</small></span>${item.id===lesson.id?icon('play'):ok?icon('check'):''}</button>`;
+ }
+ html+='</section>';
+ });
+ popup('courses','课程库',html+'</div><p class="note">勾号表示曾达到准确率目标。切换课程会重置当前未完成的练习。</p>',true);
+ dialog.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(+b.dataset.id===18){openBank();return}restTime=0;go(Number(b.dataset.id))});
+}
+function help(){
+ const rows=[['小指','Q A Z · 1','P ; / · 0 与右侧符号'],['无名指','W S X · 2','O L . · 9'],['中指','E D C · 3','I K , · 8'],['食指','R F V T G B · 4 5','Y H N U J M · 6 7'],['拇指','空格','空格']];
+ popup('help','指法指南',`<p>左右食指摸到 F、J 的凸点，其他手指自然落在 A S D 和 K L ; 附近。两只拇指轻放在空格附近，抬眼看屏幕。</p>
+ <div class="scroll"><table><thead><tr><th>手指</th><th>左手</th><th>右手</th></tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table></div>
+ <h3>右手不要一直张开</h3>
+ <p>以 in 为例，用右手中指敲 I，放松中指，再让右食指去敲 N。若是 ing，再接左食指的 G。允许手掌轻移，不必把另一指钉在基准键上。</p>
+ <p>键盘正对身体，手腕与前臂保持平直。出现酸痛先停下，若持续或加重，请咨询医生。<a href="https://www.osha.gov/etools/computer-workstations/components/keyboards" target="_blank" rel="noreferrer">键盘摆放</a> · <a href="https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/" target="_blank" rel="noreferrer">反复劳损</a></p>
+ <h3>从看提示到真正盲打</h3>
+ <p>先练基准键，再练右手短组。能稳定打准后，关掉双手演示和按键提示，用中英文限时录入检验。每次练习按 Esc 可暂停。</p>
+ <p>拼音课请用英文输入，单字只敲首字，词语要连打两个音节，最后按空格。默写时按 ? 可以临时显示本题拼音。轻声不标调，ü 用 v 输入。只有中文限时录入使用真实中文输入法。动画仅示范指法，无法检测实际用指或姿势。点屏幕键盘可试动作，成绩不记入历史。</p>
+ <div class="actions"><button id="tryRight" class="primary">练右手协调</button><button class="secondary" id="return">返回练习</button></div>`);
+ $('tryRight').onclick=()=>{restTime=0;go(4)};$('return').onclick=()=>{restTime=0;dismiss()};
+}
+function counts(items){
+ return '<div class="result">'+items.map(([n,s])=>`<div><b>${n}</b><small>${s}</small></div>`).join('')+'</div>';
+}
+function chips(list){
+ return '<div class="chips">'+list.slice(0,6).map(([pair,n])=>{
+ const [need,got]=[pair[0],pair[2]];
+ const label=c=>c===' '?'空格':esc(c);
+ return `<span>${label(need)} 误作 ${label(got)} · ${n} 次</span>`;
+ }).join('')+'</div>';
+}
+function finish(partial=false){
+ if(run.finished)return;
+ stop();run.finished=true;
+ if(lesson.cn){cn.readOnly=true;paintChinese()}else paintText();
+ const {speed,acc,ms,good}=scores(),wrong=run.total-run.i;
+ const rec={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),time:Date.now(),lesson:lesson.id,ms:Math.round(ms),speed,acc,good,
+ complete:!partial,errors:run.errors,contexts:[...run.contexts].slice(0,15),extra:run.gExtra,miss:run.gMiss,helped:lesson.py?(isRecall()?run.pyAsked.size>0:true):!lesson.cn&&run.helped};
+ if(lesson.py)Object.assign(rec,{pyWrong:[...run.pyWrong],pyAsked:[...run.pyAsked],pyLabel:pyLabel(),pyMode:task.cfg.mode,pyForm:task.cfg.form,pyContrast:[...run.pyContrast]});
+ if(!run.unrated&&ms>0){db.log.push(rec);save()}
+ updateNumbers();
+ const rateOK=acc>=prefs.acc;
+ const targetGoal=lesson.cn?prefs.hanGoal:prefs.goal;
+ let suggestion='';
+ if(partial)suggestion='本轮提前结束。等手指放松、没有不适时再继续。';
+ else if(lesson.timed){
+ suggestion=!rateOK?'先把准确率稳定到 '+prefs.acc+'%，再追求速度。':speed<targetGoal?`准确率达标。当前速度目标为 ${targetGoal} ${unit(lesson)}，下次试着减少单词或短句之间的停顿。`:rec.helped?'速度和准确率都已达标。下次可以关闭双手和按键提示再测一次。':'本次达到两项目标。可以换一段陌生的内容，看看能否保持。';
+ }else if(lesson.cat===1)suggestion='让双手暂时离开键盘。如果有酸痛，请先结束今天的训练。';
+ else if(!rateOK)suggestion='下一轮先放慢速度。优先练习本轮易混的键，打准后再连起来。';
+ else suggestion=rec.helped?'本轮准确率已达标。下一轮可以关闭提示，试着只看练习内容。':'本轮准确率已达标。下一轮可以换一组内容。';
+ let html=counts([[speed,unit(lesson)],[acc+'%','准确率'],[clock(ms/1000),'有效用时']]);
+ html+=`<p>${lesson.cn?`正确匹配 ${good} 个字符，实际录入 ${run.raw} 个字符。`:`正确 ${good} 键，误按 ${wrong} 次。`}${run.unrated?'本轮使用了屏幕按键，仅供演示，不计入记录。':persisted?'':'此浏览器暂时无法保存，离开前请导出记录。'}</p>`;
+ const pyPick=Array.from(new Set([...run.pyWrong,...run.pyAsked]));
+ const offerPy=lesson.py&&pyPick.length;
+ if(lesson.py&&!partial)suggestion=isRecall()?(offerPy?'先回练本轮打错或看过提示的字词，再试一组。':'本轮独立完成。换一组字词，试试还能否打准。'):'橙色标出易混音。选「同组默写」打乱顺序，试试能否独立拼对。';
+ html+='<div class="box"><p>'+suggestion+'</p></div>'+(lesson.py?pySummary():chips(stats([rec])));
+ const next=lesson.id<16&&!lesson.py&&!lesson.timed&&rateOK&&!partial;
+ const tryRecall=lesson.py&&!isRecall()&&!partial;
+ html+=`<div class="actions">${offerPy?'<button class="primary" id="studyPy">回练这几题</button>':!lesson.cn&&wrong?'<button class="primary" id="reviewNow">专项回练</button>':''}${tryRecall?'<button id="samePy" class="'+(offerPy?'secondary':'primary')+'">同组默写</button>':''}<button class="${offerPy||tryRecall||(!lesson.cn&&wrong)?'secondary':'primary'}" id="again">${next?'下一课':lesson.id===17?'再练一轮':'换一组'}</button><button class="secondary" id="replay">重练本组</button><button class="secondary" id="browse">${lesson.py?"拼音词库":"课程库"}</button></div>`;
+ popup('result',partial?'本轮已结束':lesson.timed?'限时录入完成':'本轮完成',html);
+ if($('reviewNow'))$('reviewNow').onclick=()=>go(17,false,false,{text:reviewText([rec]),tokens:[]});
+ $('again').onclick=()=>go(next?lesson.id+1:lesson.id,true);
+ if($('samePy'))$('samePy').onclick=()=>reviewPinyin(task.tokens.map(t=>t.han),task.cfg.form,'同组默写');
+ $('replay').onclick=()=>go(lesson.id,false,true);
+ $('browse').onclick=lesson.py?()=>openBank():showCourses;
+ if($('studyPy'))$('studyPy').onclick=()=>reviewPinyin(pyPick,task.cfg.form,'错词与提示');
+}
+function analysis(){
+ const log=db.log,recent=log.slice(-40),mistakes=stats(recent);
+ const timed=id=>log.filter(r=>r.lesson===id&&r.complete&&r.ms>59000&&!r.helped&&r.acc>=prefs.acc);
+ const best=id=>Math.max(0,...timed(id).map(r=>r.speed))||'—';
+ let html=counts([[log.filter(r=>r.complete).length,'完成轮次'],[Math.round(log.reduce((n,r)=>n+r.ms,0)/60000),'累计分钟'],[best(15),'英文最佳 WPM'],[best(16),'中文最佳 字/分']]);
+ html+=`<p class="note">最佳成绩只计满 60 秒、无指法提示且准确率达到 ${prefs.acc}% 的办公实战。个人目标为英文 ${prefs.goal} WPM，中文 ${prefs.hanGoal} 字/分。</p>`;
+ if(!persisted)html+='<p>当前浏览器仅临时保存记录，请在关闭前导出。</p>';
+ if(log.length){
+ const p=recent.filter(r=>lessons[r.lesson].py);
+ html+='<h3>最近 '+recent.length+' 轮的易错键</h3>';
+ html+=mistakes.length?chips(mistakes):'<p>暂无误按记录。</p>';
+ if(p.length)html+=`<p>拼音训练共 ${p.length} 轮，漏按 g 共 ${p.reduce((n,r)=>n+r.miss,0)} 处，多按 g 共 ${p.reduce((n,r)=>n+r.extra,0)} 处。</p>`;
+ if(mistakes.length)html+='<button class="secondary" id="weak">练习这些错键</button>';
+ html+=pyHistory();
+ html+=`<h3>练习明细</h3><div class="scroll"><table><thead><tr><th>日期</th><th>课程</th><th>速度</th><th>准确率</th><th>用时</th></tr></thead><tbody>${log.slice(-100).reverse().map(r=>{
+ const l=lessons[r.lesson],t=new Date(r.time);
+ return `<tr><td>${pad(t.getMonth()+1)}/${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}</td><td>${l.py&&r.pyLabel?esc(r.pyLabel)+(r.pyMode==="recall"?" · 默写":" · 跟打"):l.name}${!r.complete?' · 中止':r.helped?' · 辅助':''}</td><td>${r.speed} ${unit(l)}</td><td>${r.acc}%</td><td>${clock(r.ms/1000)}</td></tr>`;
+ }).join('')}</tbody></table></div>`;
+ }else html+='<div class="box"><p>先用实体键盘完成一轮，回来查看速度、准确率与高频错键。也可以导入另一台电脑的记录。</p></div>';
+ html+=`<div class="actions"><button class="primary" id="export" ${!log.length?'disabled':''}>导出记录</button><button class="secondary" id="import">导入记录</button><input type="file" id="upload" accept=".json,application/json" hidden></div>
+ <p class="note" id="importInfo">记录仅存于当前浏览器，最多保留 600 轮，表格显示最近 100 轮。导入时合并去重，保留本机设置。</p>`;
+ popup('history','练习记录',html,true);
+ if($('weak'))$('weak').onclick=()=>go(17);
+ if($('redoPy'))$('redoPy').onclick=()=>openBank(true);
+ $('export').onclick=()=>download('Keyflow-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({keyflow:1,log}),'application/json');
+ $('import').onclick=()=>$('upload').click();
+ $('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+ if(file.size>4000000)throw Error();
+ const data=JSON.parse(await file.text());
+ if(data.keyflow!==1||!Array.isArray(data.log)||data.log.length>600||!data.log.every(validRec))throw Error();
+ const unique=new Map(log.map(r=>[r.id,r]));let add=0;
+ for(const r of data.log)if(!unique.has(r.id)){unique.set(r.id,r);add++}
+ db.log=Array.from(unique.values()).sort((a,b)=>a.time-b.time);save();analysis();updateNumbers();
+ $('importInfo').textContent=`合并完成，新增 ${add} 轮。当前共保留 ${db.log.length} 轮记录。`;
+ }catch(err){$('importInfo').textContent='无法读取，请选择由 Keyflow 导出的有效 JSON 记录文件。'}
+ };
+}
+function validRec(r){
+ return r&&/^[a-z0-9-]{5,40}$/.test(r.id)&&typeof r.id==='string'&&Number.isInteger(r.lesson)&&lessons[r.lesson]&&
+ ['speed','ms','good','time','extra','miss'].every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)&&r.time<9e15&&Number.isFinite(r.acc)&&r.acc>=0&&r.acc<=100&&
+ ['pyWrong','pyAsked','pyContrast'].every(k=>r[k]===undefined||(Array.isArray(r[k])&&r[k].length<=450&&r[k].every(h=>wordMap.has(h))))&&
+ (r.pyLabel===undefined||typeof r.pyLabel==='string'&&r.pyLabel.length<=80)&&typeof r.complete==='boolean'&&typeof r.helped==='boolean'&&Array.isArray(r.contexts)&&r.contexts.length<=15&&r.contexts.every(t=>typeof t==='string'&&/^[\x21-\x7e]{1,40}$/.test(t))&&
+ r.errors&&Object.entries(r.errors).every(([key,n])=>/^[\x20-\x7e]\|[\x20-\x7e]$/.test(key)&&Number.isSafeInteger(n)&&n>0);
+}
+function download(name,content,mime){
+ const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+
+
+function settings(){
+ const select=(id,label,entries)=>`<label class="field">${label}<select id="${id}">${entries.map(([v,title])=>`<option value="${v}" ${prefs[id]==v?'selected':''}>${title}</option>`).join('')}</select></label>`;
+ const num=(id,label,min,max)=>`<label class="field">${label}<input id="${id}" type="number" min="${min}" max="${max}" required value="${prefs[id]}"></label>`;
+ popup('settings','训练设置',`<form id="config">
+ ${select('platform','键盘布局',[['auto',`自动 · ${/Mac/.test(navigator.platform)?'Mac':'Windows'}`],['win','Windows'],['mac','Mac']])}
+ ${select('thumb','空格示范',[['both','左右拇指交替'],['left','左手拇指'],['right','右手拇指']])}
+ ${select('rest','累计练习后的休息提醒',[[60,'1 分钟'],[120,'2 分钟'],[300,'5 分钟'],[600,'10 分钟'],[0,'关闭']])}
+ ${select('reduce','指法动画',[['0','自然移动'],['1','减少动态效果']])}
+ <h3>个人练习目标</h3>
+ ${num('goal','英文速度（WPM）',10,250)}
+ ${num('hanGoal','中文速度（字/分）',10,400)}
+ ${num('acc','准确率（%）',70,100)}
+ <p class="note">目标可按现有水平调整，仅用于个人练习。限时录入每轮 60 秒，随时可按 Esc 暂停。</p>
+ <div class="actions"><button class="primary" type="submit">保存设置</button><button type="button" class="secondary" id="offline">下载离线版</button></div>
+ <p class="note">离线版用电脑浏览器打开。换电脑或浏览器时，可在练习记录中导出、导入成绩。</p>
+ <details><summary>成绩怎么算</summary><p>英文每 5 个正确字符计 1 词，含空格和标点。指法、拼音及错键训练显示每分钟正确键数。准确率按正确键数除以总尝试键数计算，按错后重新按对才能继续。</p><p>中文按提交文本与原文前缀的编辑距离计算最终准确率。速度只计正确匹配的字符，含标点。删改耗时计入，未上屏的候选词不计。中文输入法接管选字，实战中关闭逐键引导。</p></details></form>`);
+ $('reduce').value=prefs.reduce?'1':'0';
+ $('offline').onclick=()=>download('Keyflow.html',offlineSource,'text/html');
+ $('config').onsubmit=e=>{
+ e.preventDefault();
+ for(const id of ['platform','thumb'])prefs[id]=$(id).value;
+ for(const id of ['rest','goal','hanGoal','acc'])prefs[id]=Number($(id).value);
+ prefs.reduce=$('reduce').value==='1';save();buildBoard();dismiss();refresh(true);note('训练设置已保存');
+ };
+}
+function syncOptions(){
+ const locked=lesson.cn||isRecall();
+ $('showHands').setAttribute('aria-checked',String(!locked&&prefs.hands));
+ $('showHint').setAttribute('aria-checked',String(!locked&&prefs.hint));
+ $('sound').innerHTML=icon(prefs.sound?'sound':'mute');
+ $('sound').title=prefs.sound?'关闭击键音效':'开启击键音效';
+ $('sound').setAttribute('aria-pressed',String(prefs.sound));
+}
+$('sound').onclick=()=>{prefs.sound=!prefs.sound;save();syncOptions();clickSound(false);focusBoard()};
+for(const [id,prop] of [['showHands','hands'],['showHint','hint']])$(id).onclick=()=>{
+ prefs[prop]=!prefs[prop];save();syncOptions();refresh(true);
+ if(!run.started)run.helped=prefs.hint||prefs.hands;else if(prefs[prop])run.helped=true;
+ focusBoard();
+};
+$('courses').onclick=showCourses;$('choose').onclick=()=>lesson.py?openBank():showCourses;
+ $('vocab').onclick=()=>openBank();$('reveal').onclick=revealUnit;
+$('privacy').onclick=()=>{
+ popup('privacy','隐私与本机数据',`
+ <p><strong>Keyflow 不收集或上传你的练习数据。</strong>无需注册，没有广告、统计脚本或云端同步。按键判断、拼音匹配和计分均在此浏览器中完成。</p>
+ <h3>本机保留什么</h3>
+ <p>浏览器会保存偏好、课程选择和最近 600 轮记录，包括日期、速度、准确率、错键、错词与提示使用情况。中文录入的整段文字不会写入历史。</p>
+ <p>可在「练习记录」中导出或导入 JSON。备份含练习明细，请自行保管。在线版和离线版的记录不会自动互通。</p>
+ <h3>在线与离线</h3>
+ <p>在线版由 GitHub Pages 托管。GitHub 出于安全目的记录访问者的 IP 地址，详见<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noreferrer">托管说明</a>。如希望离线练习，请在设置中下载离线版。输入法的联网行为由其自身设置决定。</p>
+ <div class="actions"><button class="primary" id="backTrain">返回练习</button><button class="secondary" id="manageData">练习记录</button><button class="secondary" id="clearLocal">清除本机数据</button></div>`);
+ $('backTrain').onclick=()=>dismiss();
+ $('manageData').onclick=analysis;
+ $('clearLocal').onclick=()=>{
+  popup('clear','清除本机数据？','<p>这会清除当前浏览器中此版本的 Keyflow 设置、练习记录和错词本，当前练习也将结束。已导出的文件会保留。</p><div class="actions"><button id="cancelClear" autofocus class="secondary">取消</button><button id="confirmClear" class="primary">确认清除</button></div>');
+  $('cancelClear').onclick=$('privacy').onclick;
+  $('confirmClear').onclick=()=>{
+   try{localStorage.removeItem(keyName)}catch(e){note('当前浏览器不允许清除存储。');return}
+   db={log:[],settings:{},last:0};Object.assign(prefs,defaults);restTime=0;buildBoard();go(0);note('已清除本机练习数据');
+  };
+ };
+};
+$('settings').onclick=settings;$('history').onclick=analysis;$('help').onclick=help;
+$('pause').onclick=()=>pause();
+$('train').onclick=()=>{focusBoard();hint(lesson.tip)};
+$('redo').onclick=()=>go(lesson.id,false,true);
+$('shuffle').onclick=()=>go(lesson.id,true);
+buildBoard();
+go(db.last||0);
+if(!persisted)note('当前浏览器仅临时保存记录，请在关闭前导出。');
+</script>
+</body>
+</html>
